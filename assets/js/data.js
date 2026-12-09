@@ -164,7 +164,7 @@ window.LTS = {
    "what": "Flies and maintains drones for farms, mapping, rescue and defence.",
    "ai": "AI drones spray crops and map land on their own.",
    "stream": "Any stream (10th pass+)",
-   "route": "DGCA-approved Remote Pilot training at 18+ [VERIFY current rules].",
+   "route": "DGCA Remote Pilot Certificate from an approved drone school; age 18–65, Class 10 pass (Drone Rules 2021).",
    "start": "Learn how drones help farmers in UP (drone spraying schemes).",
    "tags": [
     "defence",
@@ -227,7 +227,7 @@ window.LTS = {
    "what": "Helps farmers grow more with sensors, drones and AI advice.",
    "ai": "AI predicts weather, pests and prices for farmers.",
    "stream": "PCB / PCM / Agriculture",
-   "route": "B.Sc Agriculture via ICAR AIEEA (UG) / CUET.",
+   "route": "B.Sc Agriculture via CUET-UG (ICAR seats use CUET since 2023).",
    "start": "Ask a farmer you know which problem AI could help with.",
    "tags": [
     "nature",
@@ -289,7 +289,7 @@ window.LTS = {
    "name": "Defence Technology Officer",
    "what": "Leads people and technology in the Army, Navy or Air Force.",
    "ai": "Drones, AI surveillance and cyber defence are now core skills.",
-   "stream": "Any stream for Army; PCM for Navy & Air Force [VERIFY]",
+   "stream": "Any stream for Army; PCM for Navy & Air Force",
    "route": "NDA exam (UPSC) after Class 12; or technical entry schemes.",
    "start": "Join NCC; read about the Army's drone and AI units.",
    "tags": [

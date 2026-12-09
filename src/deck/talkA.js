@@ -6,14 +6,14 @@
   window.DECK = {
     id: 'talkA', shortLabel: '60-min path (M)', longLabel: '90-min path (M)',
     sections: [
-      { id: 'open', name: '1 · Welcome & warm-up', t90: 8, t60: 6 },
-      { id: 'ai', name: '2 · What is AI, really?', t90: 14, t60: 9 },
-      { id: 'jobs', name: '3 · Jobs are changing', t90: 14, t60: 10 },
-      { id: 'careers', name: '4 · AI careers in every field', t90: 18, t60: 12 },
+      { id: 'open', name: '1 · Opening video & warm-up', t90: 9, t60: 7 },
+      { id: 'ai', name: '2 · What is AI, really?', t90: 13, t60: 8 },
+      { id: 'jobs', name: '3 · Jobs are changing', t90: 14, t60: 9 },
+      { id: 'careers', name: '4 · AI careers in every field', t90: 17, t60: 11 },
       { id: 'match', name: '5 · Career match (activity)', t90: 12, t60: 8 },
-      { id: 'plan', name: '6 · Skills & my 2-year plan', t90: 14, t60: 8 },
+      { id: 'plan', name: '6 · Skills & my 2-year plan', t90: 13, t60: 7 },
       { id: 'ethics', name: '7 · Using AI the right way', t90: 6, t60: 4 },
-      { id: 'close', name: '8 · Finale & close', t90: 4, t60: 3 },
+      { id: 'close', name: '8 · Finale, Q&A & close', t90: 6, t60: 6 },
     ],
     slides: [
       // ---------- 1. OPEN ----------
@@ -101,6 +101,15 @@
         </div>
         <p class="b" style="margin-top:24px">But about <b>39%</b> of the skills workers use today are expected to change by 2030.</p>`,
         notes: 'Numbers count up automatically. Source: WEF Future of Jobs Report 2025 (survey of 1,000+ employers, 14 million workers, published January 2025).\nKey message: jobs are not simply disappearing; they are CHANGING. The risk is not "AI takes my job"; it is "someone who uses AI well takes my job."\nThe 39% is the share of core skills expected to change (2025–2030).' },
+      { sec: 'jobs', title: 'Closer to home: Lucknow', time: '2 min', src: 'Sources: Invest UP "AI City" project page; UP Budget 2026-27 as reported (May 2026); CBSE Circular 15/2026 (CT & AI curriculum, Classes III–VIII).', html: `
+        ${head('Closer to home', 'Lucknow is building India\'s first AI City')}
+        ${cards([
+          { ic: '🏙️', t: 'AI City, Lucknow', d: 'UP Government project to make Lucknow a hub for AI start-ups, data centres and AI jobs' },
+          { ic: '💰', t: '≈ ₹600 crore', d: 'proposed in UP\'s 2026-27 budget for the AI City and the UP AI Mission (news reports)' },
+          { ic: '🏫', t: 'AI from Class 3', d: 'CBSE\'s new Computational Thinking & AI curriculum started in 2026-27: your younger siblings are already learning it' },
+        ], 3)}
+        <p class="b" style="margin-top:24px">The AI jobs are not only in Bengaluru or abroad. They are coming <b>here</b>.</p>`,
+        notes: 'Local pride hook. Ask: "Has anyone heard that Lucknow will have an AI City?"\nFacts: the UP Government approved an AI City in Lucknow (Invest UP project page; land near Nadarganj / airport side has been reported). The 2026-27 state budget reportedly proposed about ₹370 crore for the AI City and ₹230 crore for the UP AI Mission. Say "reported", not exact.\nCBSE: Circular 15/2026 launched the CT & AI curriculum for Classes III–VIII from 2026-27.' },
       { sec: 'jobs', title: 'Jobs that did not exist', time: '4 min', html: `
         ${head('Look back', 'Jobs your parents never heard of in school')}
         <div class="tl"><div class="line"><i></i></div><div class="pts2">
@@ -140,7 +149,7 @@
       { sec: 'careers', title: 'Guess the AI job #1', time: '3 min', html: `
         ${head('Guess the job · Team points', 'Who am I?')}
         ${guess(['I fly machines, but I never sit in a cockpit.', 'Farmers, the Army and wedding photographers all hire me.', 'I need a DGCA remote pilot certificate.'], '🚁 Drone Pilot', 'Uses AI for mapping, crop health and surveillance.')}`,
-        notes: 'Reveal clues one at a time (→). The first team to shout the right answer after clue 1 gets 3 points, after clue 2 gets 2 points, after clue 3 gets 1 point.\n[VERIFY] DGCA remote pilot certificate: the minimum age is 18 under the Drone Rules 2021; check before quoting.' },
+        notes: 'Reveal clues one at a time (→). The first team to shout the right answer after clue 1 gets 3 points, after clue 2 gets 2 points, after clue 3 gets 1 point.\nFact check: under the Drone Rules 2021 a Remote Pilot Certificate needs age 18–65, Class 10 pass and training at a DGCA-approved school.' },
       { sec: 'careers', opt: true, title: 'Guess the AI job #2', time: '3 min', html: `
         ${head('Guess the job · 90-min only', 'Who am I?')}
         ${guess(['I watch every ball of every match, but I am not a commentator.', 'I tell coaches which bowler to use against which batter.', 'IPL teams pay me to read data.'], '🏏 Sports Data Analyst', 'Stream: any. Skills: statistics, Excel/Python, a love of the game.')}`,
@@ -161,7 +170,7 @@
           { t: 'NID / NIFT / UCEED', d: 'Design, UX, AI-assisted creative work' },
           { t: 'CUET-UG', d: 'B.Sc. Data Science, B.Com, BA, BBA at central universities' },
         ], 3)}`,
-        notes: '[VERIFY] Exam names and patterns are correct as of 2026, but dates and eligibility change every year. Always tell students to check the official sites (nta.ac.in, upsc.gov.in, consortiumofnlus.ac.in).\nNDA: Navy and Air Force need Physics & Maths in XII; Army is open to any stream [VERIFY].' },
+        notes: '[VERIFY] Exam names and patterns are correct as of 2026, but dates and eligibility change every year. Always tell students to check the official sites (nta.ac.in, upsc.gov.in, consortiumofnlus.ac.in).\nNDA (UPSC notification 2026): Army wing = Class 12 in any stream; Navy & Air Force wings = Class 12 with Physics, Chemistry and Maths. Agriculture: ICAR seats are filled through CUET-UG since 2023 (no separate AIEEA-UG).' },
 
       // ---------- 5. CAREER MATCH ----------
       { sec: 'match', title: 'Career match (live)', time: '8 min', timer: 3, html: `
@@ -231,6 +240,11 @@
           el.querySelector('#podium').innerHTML = t.map((x, i) => `<div class="card" style="text-align:center;animation:sIn .5s ${(3 - i) * .5}s both"><span class="ic">${['🏆', '🥈', '🥉', '⭐'][i]}</span><b class="t">${esc(x.n)}</b><span style="font-size:48px;font-weight:800">${x.s}</span></div>`).join('');
         },
         notes: 'The podium reveals from 4th to 1st. Lead a round of applause for every house.' },
+      { sec: 'close', title: 'Q&A', cls: 'dark', time: '3 min', html: `
+        <div class="kick" style="margin-top:120px">Your turn</div><h1 style="font-size:84px">Ask me anything</h1>
+        <p class="muted" style="font-size:34px">About AI, careers, streams, exams… or the future.</p>
+        <p class="b muted" style="font-size:28px;margin-top:30px">Shy? Write your question on the back of your sheet and hand it in.</p>`,
+        notes: 'Take 3–4 questions. If nobody asks, use the spin wheel (W → Numbers…) and ask the student: "Which career from today surprised you?"\nBackup questions you can pose yourself: "Should I choose Science just for AI?" (No: every stream has AI careers.) "Is coding compulsory?" (Helpful, not compulsory; data and AI literacy are.)' },
       { sec: 'close', title: 'Thank you + QR', time: '1.5 min', html: `
         ${head('Keep exploring', 'Thank you, <span data-school></span>!')}
         <div class="grid" style="grid-template-columns:1fr 300px;gap:40px;align-items:center">
