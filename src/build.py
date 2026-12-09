@@ -160,3 +160,21 @@ teacher = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>
 </section></body></html>"""
 open(P("handouts/teacher-prompt-library.html"), "w").write(teacher)
 print("handouts + data ok")
+
+# ---------- 4. single-file offline decks ----------
+def build_deck(slides_js, out, title, mode_key, teams=("House 1", "House 2", "House 3", "House 4"), school="Your School Name"):
+    d = P("src/deck")
+    assets = {"qrStudents": b64("assets/img/qr-students.png"), "qrTeachers": b64("assets/img/qr-teachers.png"), "qrSite": b64("assets/img/qr-site.png")}
+    pre = "window.ASSETS = " + json.dumps(assets) + ";\nwindow.LTS = " + json.dumps(data, ensure_ascii=False) + ";\n"
+    t = open(os.path.join(d, "template.html")).read()
+    rep = {"%%TITLE%%": title, "%%SCHOOL%%": school, "%%TEAMS%%": json.dumps(list(teams)), "%%LOGO%%": b64("assets/img/mitwpu-logo.png"),
+           "%%CSS%%": open(os.path.join(d, "engine.css")).read(), "%%HELPERS%%": open(os.path.join(d, "helpers.js")).read(),
+           "%%SLIDES%%": pre + open(os.path.join(d, slides_js)).read(), "%%ENGINE%%": open(os.path.join(d, "engine.js")).read(), "%%MODEKEY%%": mode_key}
+    for k, v in rep.items(): t = t.replace(k, v)
+    os.makedirs(P("decks"), exist_ok=True)
+    open(P("decks", out), "w").write(t)
+    print("deck:", out, len(t) // 1024, "KB")
+
+build_deck("talkA.js", "talkA_students.html", "AI-Integrated Emerging Careers & Future Jobs", "60/90-min path")
+if os.path.exists(P("src/deck/talkB.js")):
+    build_deck("talkB.js", "talkB_teachers.html", "Empowering Teachers with AI Tools", "compact/full path")

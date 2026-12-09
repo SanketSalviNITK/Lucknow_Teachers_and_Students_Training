@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<script>
+/* ===================== EDIT HERE BEFORE EACH VENUE ===================== */
+window.CONFIG = {
+  SCHOOL: "%%SCHOOL%%",            // shown on the title slide; or press E during the talk; or add ?school=Name to the address
+  TEAMS: %%TEAMS%%,                // 4 teams for the scoreboard (school houses work best); double-click a team to rename
+  LOGO: "%%LOGO%%"
+};
+/* ====================================================================== */
+</script>
+<style>%%CSS%%</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"></div>
+<div id="sec"></div>
+<div id="hud"><span class="sec"></span><span class="tgt"></span><span class="clock"></span><span class="sp"></span><span id="teams"></span><span class="num"></span><span class="mode" title="Press M to switch"></span><span title="Press H for keys">H = keys</span></div>
+<div id="black"></div>
+<div class="ov" id="timer"><div class="panel"><div id="tface">2:00</div><div style="margin-top:14px"><button data-m="1">1 min</button><button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="5">5 min</button><button data-m="10">10 min</button><button data-m="15">15 min</button><button class="x go">Close (T)</button></div></div></div>
+<div class="ov" id="wov"><div class="panel"><canvas id="wheel" width="500" height="500"></canvas><div id="wres"></div><div><button class="spin go">Spin (Space)</button><button class="tm">Teams</button><button class="nums">Numbers…</button><button class="x">Close (W)</button></div></div></div>
+<div class="help" id="help"><b>→ / Space</b> next (and builds) · <b>←</b> back<br><b>F</b> full screen · <b>S</b> speaker notes window<br><b>B</b> or <b>.</b> blackout · <b>M</b> %%MODEKEY%%<br><b>T</b> timer · <b>W</b> spin wheel · <b>G</b> hide bottom bar<br><b>1–4</b> +1 point to a team · <b>Shift+1–4</b> −1<br><b>P</b> play/pause video · <b>E</b> edit school name · <b>Home</b> first slide · <b>Esc</b> close</div>
+<script>%%HELPERS%%</script>
+<script>%%SLIDES%%</script>
+<script>%%ENGINE%%</script>
+</body>
+</html>
