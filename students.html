@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Careers for Students · Lucknow 2026 · MIT-WPU</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">FOR CLASS XI–XII STUDENTS</div>
+    <h1>AI won't take your future. People who use AI well will shape it.</h1>
+    <p>Find careers that match what you love, plan your next two years, and start learning for free today.</p>
+  </section>
+
+  <div class="grid" style="margin-bottom:.5rem">
+    <div class="card"><div class="muted">New jobs expected worldwide by 2030</div><div style="font-size:2.2rem;font-weight:800;color:var(--maroon)">170 million</div><div class="muted" style="font-size:.85rem">92 million displaced, net +78 million. WEF Future of Jobs Report 2025.</div></div>
+    <div class="card"><div class="muted">Of today's job skills expected to change by 2030</div><div style="font-size:2.2rem;font-weight:800;color:var(--maroon)">39%</div><div class="muted" style="font-size:.85rem">WEF Future of Jobs Report 2025. Fastest-growing: AI &amp; big data, cybersecurity, tech literacy, creative thinking.</div></div>
+  </div>
+
+  <h2>1 · Career match</h2>
+  <p class="muted">Tap everything you enjoy. Careers that match more of your interests rise to the top.</p>
+  <div class="chips" id="interests"></div>
+  <p id="count" class="muted" style="margin:.8rem 0"></p>
+  <div class="grid" id="careers"></div>
+
+  <h2>2 · Your 2-year roadmap</h2>
+  <div class="tabs" id="streams"></div>
+  <ol class="steps" id="road"></ol>
+  <p class="muted" style="font-size:.9rem">Every stream can lead to an AI-era career. The skill that matters most is combining your subject with AI, data and clear thinking.</p>
+
+  <h2>3 · Start free, today</h2>
+  <div class="grid" id="res"></div>
+
+  <h2>4 · AI study prompts</h2>
+  <p class="muted">Use AI as a coach, not a shortcut. These prompts make AI quiz you, hint, and check, instead of doing the work for you.</p>
+  <div id="prompts"></div>
+
+  <h2>5 · Use AI the right way</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:1.2rem">
+      <li><b>Be honest:</b> say when you used AI. Submitting AI work as your own is plagiarism.</li>
+      <li><b>Check facts:</b> AI can sound confident and still be wrong.</li>
+      <li><b>Protect privacy:</b> never share your phone number, address, photos or passwords with AI tools.</li>
+      <li><b>Spot deepfakes:</b> before you share a shocking video or image, check the source.</li>
+      <li><b>Think first:</b> try the problem yourself, then use AI for hints and feedback.</li>
+    </ul>
+  </div>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  const { esc } = LTSUI, D = window.LTS; LTSUI.header('students');
+  const sel = new Set();
+  const chips = document.getElementById('interests');
+  D.interests.forEach(i => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = i.label; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { sel.has(i.id) ? sel.delete(i.id) : sel.add(i.id); b.classList.toggle('on'); b.setAttribute('aria-pressed', sel.has(i.id)); draw(); };
+    chips.append(b);
+  });
+  function draw() {
+    const list = D.careers.map(c => ({ c, n: c.tags.filter(t => sel.has(t)).length }))
+      .filter(x => !sel.size || x.n).sort((a, b) => b.n - a.n);
+    document.getElementById('count').textContent = sel.size ? list.length + ' careers match your interests' : 'Showing all ' + list.length + ' careers. Tap interests above to filter.';
+    const lbl = id => (D.interests.find(i => i.id === id) || {}).label;
+    document.getElementById('careers').innerHTML = list.map(({ c, n }) => `<div class="card career">
+      ${n ? `<div class="match">${'★'.repeat(n)} matches ${n} interest${n > 1 ? 's' : ''}</div>` : ''}
+      <h3>${esc(c.name)}</h3><div>${c.tags.map(t => `<span class="tag">${esc(lbl(t))}</span>`).join('')}</div>
+      <p style="margin:.5rem 0 0">${esc(c.what)}</p>
+      <dl><dt>AI's role</dt><dd>${esc(c.ai)}</dd><dt>Stream</dt><dd>${esc(c.stream).replace('[VERIFY]', '<span class="verify">check rules</span>')}</dd><dt>Route</dt><dd>${esc(c.route).replace('[VERIFY current rules]', '<span class="verify">check current rules</span>')}</dd><dt>Try now</dt><dd>${esc(c.start).replace(' [VERIFY]', '')}</dd></dl></div>`).join('');
+  }
+  draw();
+  const st = document.getElementById('streams'); let cur = Object.keys(D.roadmap)[0];
+  function road() {
+    st.innerHTML = '';
+    Object.keys(D.roadmap).forEach(k => { const b = document.createElement('button'); b.className = 'chip' + (k === cur ? ' on' : ''); b.textContent = k; b.onclick = () => { cur = k; road(); }; st.append(b); });
+    document.getElementById('road').innerHTML = D.roadmap[cur].map(([w, t]) => `<li><b>${esc(w)}:</b> ${esc(t)}</li>`).join('');
+  }
+  road();
+  document.getElementById('res').innerHTML = D.resources.map(r => `<div class="card"><h3>${esc(r.name)}</h3><p class="muted" style="margin:.2rem 0 .5rem">${esc(r.what)}</p><a href="https://${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)} ↗</a></div>`).join('');
+  LTSUI.promptList(document.getElementById('prompts'), D.studentPrompts, 'student');
+})();
+</script>
+</body>
+</html>

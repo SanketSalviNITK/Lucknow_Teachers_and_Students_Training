@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools for Teachers · Lucknow 2026 · MIT-WPU</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">TEACHER TRAINING PROGRAMME</div>
+    <h1>Save hours every week, and stay in charge</h1>
+    <p>Ready prompts for planning, assessment, inclusion and parent communication, a simple prompt formula, and a safe-use checklist. AI drafts. Teachers decide.</p>
+  </section>
+
+  <h2>The prompt formula</h2>
+  <div class="grid">
+    <div class="card"><h3>R · Role</h3><p class="muted" style="margin:0">"Act as an experienced CBSE Class 8 Science teacher."</p></div>
+    <div class="card"><h3>T · Task</h3><p class="muted" style="margin:0">"Create a 40-minute lesson plan on friction."</p></div>
+    <div class="card"><h3>C · Context</h3><p class="muted" style="margin:0">"40 students, no lab, mixed abilities, Hindi-medium background."</p></div>
+    <div class="card"><h3>F · Format</h3><p class="muted" style="margin:0">"As a table, under 300 words, with a 3-question exit check."</p></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><b>Prompt makeover</b>
+    <p style="margin:.4rem 0"><span class="muted">Before:</span> "Make a worksheet on fractions."</p>
+    <p style="margin:0"><span class="muted">After:</span> "Act as a Class 5 Maths teacher. Create a worksheet on adding fractions with like denominators for 35 students, using Indian examples like roti and laddoos: 5 easy, 5 medium, 2 challenge questions, with an answer key at the end."</p>
+  </div>
+
+  <h2>Prompt library</h2>
+  <div id="prompts"></div>
+
+  <h2>Tools menu</h2>
+  <p class="muted">Start with one chat assistant and one more tool. Pricing and availability change often: check before you rely on a tool.</p>
+  <table id="tools"><thead><tr><th>Tool</th><th>Good for</th><th>Cost</th></tr></thead><tbody></tbody></table>
+
+  <h2>Safe &amp; ethical AI checklist</h2>
+  <div class="card" id="ethics"></div>
+
+  <h2>When students misuse AI</h2>
+  <div class="grid">
+    <div class="card"><h3>Prevent</h3><p class="muted" style="margin:0">Set clear rules for each task. Ask for drafts, sources and reflections. Use in-class writing and oral checks.</p></div>
+    <div class="card"><h3>Notice</h3><p class="muted" style="margin:0">A sudden jump in style, generic answers, made-up references. AI detectors are unreliable: never use them as proof on their own.</p></div>
+    <div class="card"><h3>Respond</h3><p class="muted" style="margin:0">Talk to the student. Ask them to explain their work. Treat it as a learning moment, following your school's policy.</p></div>
+  </div>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  const { esc } = LTSUI, D = window.LTS; LTSUI.header('teachers');
+  LTSUI.promptList(document.getElementById('prompts'), D.teacherPrompts, 'teacher');
+  document.querySelector('#tools tbody').innerHTML = D.tools.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.what)}</td><td>${esc(t.status.replace(' [VERIFY]', ''))}</td></tr>`).join('');
+  document.getElementById('ethics').innerHTML = D.ethics.map(x => `<label class="check" style="margin:.35rem 0"><input type="checkbox"> ${esc(x)}</label>`).join('');
+})();
+</script>
+</body>
+</html>
