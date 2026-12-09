@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dafoe;src:url(node_modules/@fontsource/mr-dafoe/files/mr-dafoe-latin-400-normal.woff2)}
+@font-face{font-family:Herr;src:url(node_modules/@fontsource/herr-von-muellerhoff/files/herr-von-muellerhoff-latin-400-normal.woff2)}
+@font-face{font-family:Alex;src:url(node_modules/@fontsource/alex-brush/files/alex-brush-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;src:url(node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:transparent}
+.sig{width:900px;height:300px;position:relative}
+.sig span{position:absolute;left:40px;top:10px;color:#1b2a6b;white-space:nowrap}
+.sig svg{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="s1" class="sig"><span style="font-family:Dafoe;font-size:150px;transform:rotate(-4deg)">Sanket&nbsp;&nbsp;Salvi</span>
+<svg width="900" height="300"><path d="M60 245 C 250 205, 520 215, 830 175 C 700 200, 560 222, 430 236" fill="none" stroke="#1b2a6b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div id="s2" class="sig"><span style="font-family:Herr;font-size:190px;top:-20px;transform:rotate(-3deg)">Sanket Salvi</span>
+<svg width="900" height="300"><path d="M90 250 Q 450 200 860 215" fill="none" stroke="#1b2a6b" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div id="s3" class="sig"><span style="font-family:Alex;font-size:140px;top:20px;transform:rotate(-5deg)">S. Salvi</span>
+<svg width="900" height="300"><path d="M50 235 C 200 270, 420 190, 640 205 S 820 190, 860 160" fill="none" stroke="#1b2a6b" stroke-width="5" stroke-linecap="round"/></svg></div>
+
+<div id="seal" style="width:700px;height:700px">
+<svg width="700" height="700" viewBox="0 0 700 700">
+ <defs>
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="mask"/>
+   <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+  <filter id="mono"><feColorMatrix type="matrix" values="0 0 0 0 0.478  0 0 0 0 0.122  0 0 0 0 0.169  0 0 0 1 0"/></filter>
+  <path id="top" d="M 350 350 m -248 0 a 248 248 0 1 1 496 0"/>
+  <path id="bot" d="M 350 350 m -272 0 a 272 272 0 0 0 544 0"/>
+ </defs>
+ <g filter="url(#ink)" transform="rotate(-8 350 350)">
+  <circle cx="350" cy="350" r="335" fill="none" stroke="#7a1f2b" stroke-width="14"/>
+  <circle cx="350" cy="350" r="312" fill="none" stroke="#7a1f2b" stroke-width="4"/>
+  <circle cx="350" cy="350" r="200" fill="none" stroke="#7a1f2b" stroke-width="5"/>
+  <circle cx="350" cy="350" r="188" fill="none" stroke="#7a1f2b" stroke-width="2" stroke-dasharray="4 7"/>
+  <text font-family="Cinzel" font-weight="700" font-size="38" fill="#7a1f2b" letter-spacing="3"><textPath href="#top" startOffset="50%" text-anchor="middle">MIT WORLD PEACE UNIVERSITY</textPath></text>
+  <text font-family="Cinzel" font-weight="700" font-size="36" fill="#7a1f2b" letter-spacing="6"><textPath href="#bot" startOffset="50%" text-anchor="middle">★ PUNE · INDIA ★</textPath></text>
+  <image href="emblem.png" x="270" y="202" width="160" height="153" filter="url(#mono)"/>
+  <text x="350" y="438" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" fill="#7a1f2b" letter-spacing="3">SCHOOL OUTREACH</text>
+  <text x="350" y="468" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" fill="#7a1f2b" letter-spacing="3">LUCKNOW · 2026</text>
+ </g>
+</svg></div>
+</body></html>
