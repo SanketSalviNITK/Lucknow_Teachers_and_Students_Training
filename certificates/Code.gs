@@ -23,7 +23,7 @@ const CONFIG = {
   TEACHER_SCHOOLS: ['Greenberry World School', 'Greenland Public School', 'Other'],
   STUDENT_SCHOOLS: ['Army Public School, SP Marg', 'Army Public School, LBS Marg', 'Greenberry World School', 'Other'],
   CLASSES: ['XI', 'XII'],
-  SENDER_NAME: 'MIT-WPU · Dr. Sanket Salvi',
+  SENDER_NAME: 'Dr. Vishwanath Karad MIT-WPU · Dr. Sanket Salvi',
   REPLY_TO: '',                       // optional reply-to e-mail address
   TIMEZONE: 'Asia/Kolkata',
 };
@@ -127,7 +127,7 @@ function handle_(e, type) {
     MailApp.sendEmail({ to: email, name: CONFIG.SENDER_NAME, replyTo: CONFIG.REPLY_TO || undefined,
       subject: 'Your Certificate · Empowering Teachers with AI Tools (MIT-WPU)',
       htmlBody: 'Dear ' + name + ',<br><br>Congratulations! You scored <b>' + score + '/5</b>. Your Certificate of Achievement is attached (ID ' + id + ').<br><br>' +
-        'Your prompt library and checklist: <a href="https://sanketsalvinitk.github.io/Lucknow_Teachers_and_Students_Training/teachers.html">teachers page</a>.<br><br>Warm regards,<br>Dr. Sanket Salvi<br>MIT World Peace University, Pune',
+        'Your prompt library and checklist: <a href="https://sanketsalvinitk.github.io/Lucknow_Teachers_and_Students_Training/teachers.html">teachers page</a>.<br><br>Warm regards,<br>Dr. Sanket Salvi<br>Dr. Vishwanath Karad MIT World Peace University, Pune',
       attachments: [pdf] });
   }
   log.appendRow([now, type, id, name, school, cls, score + '/5', 'Issued', file.getUrl(), email]);

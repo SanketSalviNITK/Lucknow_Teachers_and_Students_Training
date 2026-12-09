@@ -18,3 +18,8 @@
 - Pass mark, school lists and classes are in `CONFIG` at the top of the script.
 - E-mail limit on a personal Gmail account is about 100 recipients a day: fine for two teacher sessions on different days.
 - Certificate IDs: `MITWPU-LKO-T-2026-0001` (teachers), `…-S-…` (students). Every certificate is logged with a link.
+
+## Signature & seal
+- The templates use a **temporary generated signature** (`assets/img/cert/signature-temp-2.png`) and an **MIT-WPU School Outreach seal** (`assets/img/cert/mitwpu-seal-outreach-2026.png`).
+- To use your real signature: open each Slides template → right-click the signature → **Replace image** → upload a PNG with a transparent background. The automation picks it up automatically.
+- Please confirm with MIT-WPU that a digital seal is acceptable on outreach certificates, or swap in the official one the same way.
