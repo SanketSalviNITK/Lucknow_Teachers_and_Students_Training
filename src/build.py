@@ -155,7 +155,7 @@ teacher = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>
 <h2><span class="n">✓</span> Safe &amp; ethical AI use checklist</h2>
 <table>{''.join(f"<tr><td style='width:7mm;padding:0.6mm 1.6mm'><span class='tick'></span></td><td style='font-size:8.8pt;padding:0.6mm 1.6mm'>{e(x)}</td></tr>" for x in D.ETHICS_CHECKLIST)}</table>
 <h2><span class="n">★</span> Tools menu <span class="small" style="font-weight:400">Pricing changes often; check before you rely on a tool.</span></h2>
-<div class="grid2" style="gap:0.8mm 3mm">{''.join(f"<div style='font-size:8.2pt'><b>{e(n)}</b>: {e(w)}. <i>{e(s.replace(' [VERIFY]', ''))}</i></div>" for n, w, s in D.TEACHER_TOOLS)}</div>
+<div class="grid2" style="gap:0.6mm 3mm">{''.join(f"<div style='font-size:8.2pt'><b>{e(n)}</b>: {e(w.split(';')[0].split(',')[0])}. <i>{e(s.split(';')[0])}</i></div>" for n, w, s in D.TEACHER_TOOLS)}</div>
 <div style="display:flex;gap:3mm;align-items:center;margin-top:1.2mm"><img src="../assets/img/qr-teachers.png" alt="QR code to the teacher web module" style="width:17mm;height:17mm"><div class="small"><b>All prompts with copy buttons, plus the checklist:</b> {e(D.SITE_URL)}teachers.html</div></div>
 <div class="foot"><span>Page 2 of 2 · Resource Person: Dr. Sanket Salvi, MIT World Peace University, Pune</span><span>AI drafts. Teachers decide.</span></div>
 </section></body></html>"""
