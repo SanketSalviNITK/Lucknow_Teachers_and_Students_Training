@@ -26,6 +26,13 @@ const CONFIG = {
   SENDER_NAME: 'Dr. Vishwanath Karad MIT-WPU · Dr. Sanket Salvi',
   REPLY_TO: '',                       // optional reply-to e-mail address
   TIMEZONE: 'Asia/Kolkata',
+  // Certificate window (India time). After these moments the quiz stops accepting responses
+  // and no certificate is issued, even if a response slips through. Change, save, then run scheduleLocks().
+  CLOSE_AT: {
+    teacher: '2026-12-12T23:59:00+05:30',
+    student: '2026-12-15T23:59:00+05:30',
+  },
+  CLOSED_MESSAGE: 'The certificate quiz for the MIT-WPU Lucknow workshop has closed. For help, contact Dr. Sanket Salvi, MIT World Peace University, Pune.',
 };
 
 // ---------------- quiz content (same as the printed pre/post quiz) ----------------
@@ -112,6 +119,17 @@ function handle_(e, type) {
   const log = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('LOG_ID')).getSheetByName('Certificate log');
   const now = Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm');
 
+  if (new Date() > new Date(CONFIG.CLOSE_AT[type])) {          // window over: record, issue nothing
+    log.appendRow([now, type, '', name, school, cls, score + '/5', 'Closed: after ' + CONFIG.CLOSE_AT[type], '', '']);
+    return;
+  }
+  const key = type === 'teacher' ? String(email).toLowerCase() : [name, school, cls].join('|').toLowerCase();
+  const issued = log.getDataRange().getValues().some(row => row[1] === type && row[7] === 'Issued' &&
+    (type === 'teacher' ? String(row[9]).toLowerCase() === key : [row[3], row[4], row[5]].join('|').toLowerCase() === key));
+  if (issued) {                                                 // one certificate per person
+    log.appendRow([now, type, '', name, school, cls, score + '/5', 'Duplicate: already issued', '', email]);
+    return;
+  }
   if (score < CONFIG.PASS_MARK) {
     log.appendRow([now, type, '', name, school, cls, score + '/5', 'Below pass mark', '', '']);
     if (email) MailApp.sendEmail({ to: email, name: CONFIG.SENDER_NAME, subject: 'Your AI quiz result: ' + score + '/5',
@@ -166,6 +184,31 @@ function subfolder_(name, inner) {
 
 function tidyName_(s) {
   return String(s).trim().replace(/\s+/g, ' ').toLowerCase().replace(/(^|[\s.'-])\S/g, c => c.toUpperCase()).slice(0, 48);
+}
+
+// ---------------- lock the platform after the workshop ----------------
+// Run once after pasting this version (and again whenever you change CLOSE_AT).
+function scheduleLocks() {
+  ScriptApp.getProjectTriggers().filter(t => ['lockTeacher', 'lockStudent'].includes(t.getHandlerFunction())).forEach(t => ScriptApp.deleteTrigger(t));
+  ['teacher', 'student'].forEach(type => {
+    const at = new Date(CONFIG.CLOSE_AT[type]);
+    if (at > new Date()) ScriptApp.newTrigger(type === 'teacher' ? 'lockTeacher' : 'lockStudent').timeBased().at(at).create();
+    else lock_(type);
+    Logger.log(type + ' quiz closes at ' + Utilities.formatDate(at, CONFIG.TIMEZONE, 'd MMM yyyy, HH:mm') + ' IST');
+  });
+}
+function lockTeacher() { lock_('teacher'); }
+function lockStudent() { lock_('student'); }
+function lockAllNow() { lock_('teacher'); lock_('student'); }       // emergency stop
+function unlockAll() {                                               // reopen both (also update CLOSE_AT, or new responses are refused)
+  ['teacher', 'student'].forEach(t => form_(t).setAcceptingResponses(true));
+}
+function lock_(type) {
+  form_(type).setAcceptingResponses(false).setCustomClosedFormMessage(CONFIG.CLOSED_MESSAGE);
+  Logger.log(type + ' quiz locked');
+}
+function form_(type) {
+  return FormApp.openById(PropertiesService.getScriptProperties().getProperty(type === 'teacher' ? 'TEACHER_FORM' : 'STUDENT_FORM'));
 }
 
 // ---------------- optional: re-send or re-make a certificate by hand ----------------

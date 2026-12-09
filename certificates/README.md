@@ -23,3 +23,10 @@
 - The templates use a **temporary generated signature** (`assets/img/cert/signature-temp-2.png`) and an **MIT-WPU School Outreach seal** (`assets/img/cert/mitwpu-seal-outreach-2026.png`).
 - To use your real signature: open each Slides template → right-click the signature → **Replace image** → upload a PNG with a transparent background. The automation picks it up automatically.
 - Please confirm with MIT-WPU that a digital seal is acceptable on outreach certificates, or swap in the official one the same way.
+
+## Locking after the workshop
+- `CONFIG.CLOSE_AT` sets when each quiz closes (India time). Defaults: teachers 12 Dec 2026, 23:59; students 15 Dec 2026, 23:59.
+- After pasting the updated `Code.gs`, run **scheduleLocks** once. It schedules the automatic close and logs the times.
+- At closing time the form stops accepting responses and shows a closed message. The script also refuses to issue anything after that moment.
+- One certificate per person: teachers by e-mail, students by name + school + class. Repeats are logged as "Duplicate".
+- Emergency stop: run **lockAllNow**. To reopen: change `CLOSE_AT`, run **unlockAll**, then **scheduleLocks**.
