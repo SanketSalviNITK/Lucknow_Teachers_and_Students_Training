@@ -569,27 +569,27 @@ window.LTS = {
   {
    "name": "ChatGPT",
    "what": "Chat assistant for planning, writing, questions",
-   "status": "Free tier + paid plans [VERIFY]"
+   "status": "Free tier + paid plans"
   },
   {
-   "name": "Gemini",
-   "what": "Google's assistant; works with Docs, Gmail, Forms",
-   "status": "Free tier + paid plans [VERIFY]"
+   "name": "Gemini for Education",
+   "what": "Google's assistant; works with Docs, Forms, Classroom",
+   "status": "No cost with Google Workspace for Education; free tier on personal accounts"
   },
   {
    "name": "Microsoft Copilot",
    "what": "Assistant in Edge, Word, PowerPoint",
-   "status": "Free tier; Office features may need a licence [VERIFY]"
+   "status": "Free tier; Office features may need a licence"
   },
   {
-   "name": "NotebookLM",
+   "name": "NotebookLM (Gemini Notebook)",
    "what": "Answers only from your own PDFs, e.g. NCERT chapters, with citations",
-   "status": "Free [VERIFY]"
+   "status": "Free with a Google account"
   },
   {
-   "name": "Canva (Magic Studio)",
+   "name": "Canva Education (Magic Studio)",
    "what": "Posters, slides, worksheets with AI",
-   "status": "Free for teachers via Canva for Education [VERIFY]"
+   "status": "100% free for verified K-12 teachers; some AI features limited"
   },
   {
    "name": "Google Forms",
@@ -597,24 +597,24 @@ window.LTS = {
    "status": "Free"
   },
   {
-   "name": "Quizizz / Kahoot",
-   "what": "Game-style quizzes; AI question generation",
-   "status": "Free tier; AI features may be paid [VERIFY]"
+   "name": "Wayground (formerly Quizizz)",
+   "what": "Game-style quizzes, AI question generation, read-aloud and translation",
+   "status": "Free Starter plan for teachers"
+  },
+  {
+   "name": "Khanmigo for Teachers",
+   "what": "Lesson plans, rubrics, exit tickets; Hindi and English",
+   "status": "Free for teachers in India"
   },
   {
    "name": "Diffit",
    "what": "Levelled reading passages and questions",
-   "status": "Free tier + paid [VERIFY]"
+   "status": "Free tier + paid"
   },
   {
    "name": "Gamma",
    "what": "Turns an outline into a presentation",
-   "status": "Free credits + paid [VERIFY]"
-  },
-  {
-   "name": "Khanmigo",
-   "what": "Khan Academy's AI tutor and teacher assistant",
-   "status": "Availability in India varies [VERIFY]"
+   "status": "Free credits + paid"
   }
  ],
  "ethics": [

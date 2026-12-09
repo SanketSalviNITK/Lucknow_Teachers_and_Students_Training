@@ -155,17 +155,16 @@ TEACHER_PROMPTS = [
 ]
 
 TEACHER_TOOLS = [
-    # name, what, status (verify)
-    ("ChatGPT", "Chat assistant for planning, writing, questions", "Free tier + paid plans [VERIFY]"),
-    ("Gemini", "Google's assistant; works with Docs, Gmail, Forms", "Free tier + paid plans [VERIFY]"),
-    ("Microsoft Copilot", "Assistant in Edge, Word, PowerPoint", "Free tier; Office features may need a licence [VERIFY]"),
-    ("NotebookLM", "Answers only from your own PDFs, e.g. NCERT chapters, with citations", "Free [VERIFY]"),
-    ("Canva (Magic Studio)", "Posters, slides, worksheets with AI", "Free for teachers via Canva for Education [VERIFY]"),
+    ("ChatGPT", "Chat assistant for planning, writing, questions", "Free tier + paid plans"),
+    ("Gemini for Education", "Google's assistant; works with Docs, Forms, Classroom", "No cost with Google Workspace for Education; free tier on personal accounts"),
+    ("Microsoft Copilot", "Assistant in Edge, Word, PowerPoint", "Free tier; Office features may need a licence"),
+    ("NotebookLM (Gemini Notebook)", "Answers only from your own PDFs, e.g. NCERT chapters, with citations", "Free with a Google account"),
+    ("Canva Education (Magic Studio)", "Posters, slides, worksheets with AI", "100% free for verified K-12 teachers; some AI features limited"),
     ("Google Forms", "Quizzes with auto-grading; paste AI-made questions", "Free"),
-    ("Quizizz / Kahoot", "Game-style quizzes; AI question generation", "Free tier; AI features may be paid [VERIFY]"),
-    ("Diffit", "Levelled reading passages and questions", "Free tier + paid [VERIFY]"),
-    ("Gamma", "Turns an outline into a presentation", "Free credits + paid [VERIFY]"),
-    ("Khanmigo", "Khan Academy's AI tutor and teacher assistant", "Availability in India varies [VERIFY]"),
+    ("Wayground (formerly Quizizz)", "Game-style quizzes, AI question generation, read-aloud and translation", "Free Starter plan for teachers"),
+    ("Khanmigo for Teachers", "Lesson plans, rubrics, exit tickets; Hindi and English", "Free for teachers in India"),
+    ("Diffit", "Levelled reading passages and questions", "Free tier + paid"),
+    ("Gamma", "Turns an outline into a presentation", "Free credits + paid"),
 ]
 
 ETHICS_CHECKLIST = [

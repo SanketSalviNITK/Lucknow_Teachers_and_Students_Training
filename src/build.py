@@ -128,6 +128,7 @@ sheet = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AI
 <div class="box"><b>My AI promise</b><br>I will use AI to learn, not to cheat. I will check facts, protect my privacy and others', and say when I used AI.<br><br>Signature: <span class="fill" style="min-width:45mm"></span></div>
 <div style="display:flex;gap:3mm;align-items:center"><img src="../assets/img/qr-students.png" alt="QR code to the student web module" style="width:30mm;height:30mm"><div class="small"><b>Scan at home:</b> career cards, a roadmap for your stream, and AI study prompts.<br><span style="word-break:break-all">{e(D.SITE_URL)}students.html</span></div></div>
 </div>
+<div class="box" style="margin-top:2.2mm;border-style:dashed;padding:2mm 3.2mm"><b>👪 Parents' corner:</b> please spend 10 minutes on this plan with your child tonight. Ask: <i>"Which career surprised you today?"</i> and <i>"What will you start this month?"</i> AI careers exist in every stream. &nbsp; Parent's signature: <span class="fill" style="min-width:38mm"></span></div>
 <div class="foot"><span>Side 2 of 2 · Resource Person: Dr. Sanket Salvi, MIT World Peace University, Pune</span><span>Exam and course details change: always check the official website.</span></div>
 </section></body></html>"""
 open(P("handouts/student-activity-sheet.html"), "w").write(sheet)
@@ -177,4 +178,4 @@ def build_deck(slides_js, out, title, mode_key, teams=("House 1", "House 2", "Ho
 
 build_deck("talkA.js", "talkA_students.html", "AI-Integrated Emerging Careers & Future Jobs", "60/90-min path")
 if os.path.exists(P("src/deck/talkB.js")):
-    build_deck("talkB.js", "talkB_teachers.html", "Empowering Teachers with AI Tools", "compact/full path")
+    build_deck("talkB.js", "talkB_teachers.html", "Empowering Teachers with AI Tools", "compact 60 / full 90-min path", teams=("Maths & Science", "Languages", "Social Science", "Primary & Others"))

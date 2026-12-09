@@ -240,6 +240,17 @@
           el.querySelector('#podium').innerHTML = t.map((x, i) => `<div class="card" style="text-align:center;animation:sIn .5s ${(3 - i) * .5}s both"><span class="ic">${['🏆', '🥈', '🥉', '⭐'][i]}</span><b class="t">${esc(x.n)}</b><span style="font-size:48px;font-weight:800">${x.s}</span></div>`).join('');
         },
         notes: 'The podium reveals from 4th to 1st. Lead a round of applause for every house.' },
+      { sec: 'close', title: 'Explore at MIT-WPU', time: '1 min', src: 'Source: mitwpu.edu.in programme pages (checked Dec 2026). Confirm current programmes, eligibility and dates with MIT-WPU Admissions.', html: `
+        ${head('Where you could study this', 'Explore at MIT World Peace University, Pune')}
+        ${cards([
+          { ic: '🤖', t: 'Engineering & CS', d: 'B.Tech CSE (AI & Data Science), B.Sc Data Science & Big Data Analytics, BCA' },
+          { ic: '🎨', t: 'Design', d: 'B.Des programmes (product, fashion and more)' },
+          { ic: '⚖️', t: 'Law', d: 'BA LLB (Hons) and BBA LLB (Hons)' },
+          { ic: '📊', t: 'Management & Commerce', d: 'BBA Business Analytics, BBA Digital Marketing, B.Com' },
+          { ic: '🧠', t: 'Liberal Arts & Science', d: 'Psychology, Public Policy, Political Science, English (Hons)' },
+          { ic: '🧪', t: 'Health & Pharmacy', d: 'B.Pharm and health science programmes' },
+        ], 3)}`,
+        notes: 'Keep this to one minute; the talk is about their future, not a sales pitch. Say: "Whichever university you choose, look for courses where AI is built into your subject."\nAdmissions routes (as listed by MIT-WPU): B.Tech via JEE Main / MHT-CET / PERA; Law via CLAT or MIT-WPU CET; Design via UCEED, NID, NIFT or MIT-WPU CET. Hand out any MIT-WPU brochures you carry after the talk, not during it.' },
       { sec: 'close', title: 'Q&A', cls: 'dark', time: '3 min', html: `
         <div class="kick" style="margin-top:120px">Your turn</div><h1 style="font-size:84px">Ask me anything</h1>
         <p class="muted" style="font-size:34px">About AI, careers, streams, exams… or the future.</p>
