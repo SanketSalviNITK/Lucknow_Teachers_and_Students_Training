@@ -13,7 +13,7 @@
   function header(active) {
     const h = document.createElement('header'); h.className = 'top';
     h.innerHTML = `<div class="in"><a href="index.html"><img src="assets/img/mitwpu-logo.png" alt="MIT World Peace University, Pune"></a>
-      <nav><a href="index.html" ${active === 'home' ? 'class="on"' : ''}>Home</a><a href="students.html" ${active === 'students' ? 'class="on"' : ''}>Students</a><a href="teachers.html" ${active === 'teachers' ? 'class="on"' : ''}>Teachers</a></nav></div>`;
+      <nav><a href="index.html" ${active === 'home' ? 'class="on"' : ''}>Home</a><a href="students.html" ${active === 'students' ? 'class="on"' : ''}>Students</a><a href="teachers.html" ${active === 'teachers' ? 'class="on"' : ''}>Teachers</a><a href="present.html" ${active === 'present' ? 'class="on"' : ''}>Present</a></nav></div>`;
     document.body.prepend(h);
     const f = document.createElement('footer');
     f.innerHTML = `Resource Person: <b>Dr. Sanket Salvi</b>, School of Computer Engineering &amp; Technology, MIT World Peace University, Pune · Lucknow school outreach, December 2026<br>AI output can be wrong: always check facts. Exam and course details change: check official websites. Logo: MIT WPU, CC BY-SA 4.0, via Wikimedia Commons.`;

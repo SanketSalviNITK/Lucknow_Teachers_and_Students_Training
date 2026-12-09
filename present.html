@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present the slides · Lucknow 2026 · MIT-WPU</title>
+<meta name="description" content="Open the animated session slides online, or download the PowerPoint versions. Dr. Sanket Salvi, MIT World Peace University, Pune.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.deck { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.deck .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin: .8rem 0; }
+.deck label { display: grid; gap: .25rem; font-weight: 700; font-size: .92rem; }
+.deck select { font: inherit; padding: .5rem .6rem; border-radius: 10px; border: 2px solid #e4d3d5; min-height: 44px; }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .4rem .9rem; font-size: .95rem; }
+.keys kbd { display: inline-block; min-width: 1.8em; text-align: center; background: #fff; border: 1px solid #ccc; border-bottom-width: 3px; border-radius: 6px; padding: 0 .35em; font-family: inherit; font-weight: 700; }
+.dl { display: flex; flex-wrap: wrap; gap: .6rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">FOR THE PRESENTER</div>
+    <h1>Present the slides</h1>
+    <p>Open the animated decks right here in the browser: quizzes, timer, spin wheel and live scoreboard included. Choose the school and the length, then press <b>F</b> for full screen.</p>
+  </section>
+
+  <h2>Students · AI-Integrated Emerging Careers &amp; Future Jobs</h2>
+  <div class="card deck">
+    <p class="muted" style="margin:0">Class XI–XII · starts with a 74-second opening video · 34 slides</p>
+    <div class="row">
+      <label>School <select id="aSchool"></select></label>
+      <label>Length <select id="aMode"><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+      <a class="btn" id="aGo" target="_blank" rel="noopener">Open student slides →</a>
+    </div>
+    <div class="dl">
+      <a class="btn ghost small" href="pptx/AI-Careers-Students-60min.pptx" download>PowerPoint · 60 min (39 MB)</a>
+      <a class="btn ghost small" href="pptx/AI-Careers-Students-90min.pptx" download>PowerPoint · 90 min (39 MB)</a>
+      <a class="btn ghost small" href="decks/talkA_opener.mp4" download>Opening video (MP4)</a>
+    </div>
+  </div>
+
+  <h2>Teachers · Empowering Teachers with AI Tools for Their Uses in School</h2>
+  <div class="card deck">
+    <p class="muted" style="margin:0">Teacher Training Programme · 90 minutes, hands-on · 33 slides · ends with the certificate quiz QR</p>
+    <div class="row">
+      <label>School <select id="bSchool"></select></label>
+      <label>Length <select id="bMode"><option value="90">90 minutes</option><option value="60">60 minutes (compact)</option></select></label>
+      <a class="btn" id="bGo" target="_blank" rel="noopener">Open teacher slides →</a>
+    </div>
+    <div class="dl">
+      <a class="btn ghost small" href="pptx/Empowering-Teachers-with-AI-Tools-90min.pptx" download>PowerPoint · 90 min (8 MB)</a>
+    </div>
+  </div>
+
+  <h2>Keys during the talk</h2>
+  <div class="card keys">
+    <div><kbd>→</kbd> / <kbd>Space</kbd> next and builds</div>
+    <div><kbd>←</kbd> back</div>
+    <div><kbd>F</kbd> full screen</div>
+    <div><kbd>S</kbd> speaker notes window</div>
+    <div><kbd>T</kbd> countdown timer</div>
+    <div><kbd>W</kbd> spin wheel</div>
+    <div><kbd>1</kbd>–<kbd>4</kbd> add a team point</div>
+    <div><kbd>M</kbd> switch 60/90-min path</div>
+    <div><kbd>B</kbd> blackout</div>
+    <div><kbd>P</kbd> play/pause video</div>
+    <div><kbd>E</kbd> edit school name</div>
+    <div><kbd>H</kbd> show all keys</div>
+  </div>
+  <p class="muted">Online and offline: the decks run from this website, or download the page with Ctrl+S (keep the video file in the same folder). The PowerPoint versions are editable, with speaker notes and slide transitions; quizzes, the timer, the wheel and the scoreboard work only in the browser version.</p>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  LTSUI.header('present');
+  const S = window.LTS.schools;
+  const fill = (id, list) => { document.getElementById(id).innerHTML = list.map(s => `<option>${LTSUI.esc(s)}</option>`).join('') + '<option value="">Other / type on the slide (press E)</option>'; };
+  fill('aSchool', S.filter(s => !/Greenland/.test(s))); fill('bSchool', S.filter(s => /Greenberry|Greenland/.test(s)));
+  const link = (deck, s, m, a) => { const u = new URL(deck, location.href); if (document.getElementById(s).value) u.searchParams.set('school', document.getElementById(s).value); u.searchParams.set('mode', document.getElementById(m).value); document.getElementById(a).href = u.toString(); };
+  const upd = () => { link('decks/talkA_students.html', 'aSchool', 'aMode', 'aGo'); link('decks/talkB_teachers.html', 'bSchool', 'bMode', 'bGo'); };
+  ['aSchool', 'aMode', 'bSchool', 'bMode'].forEach(id => document.getElementById(id).onchange = upd); upd();
+})();
+</script>
+</body>
+</html>
