@@ -261,14 +261,17 @@ Hindi key words: घर्षण (friction) · सतह (surface)
         </div>
         <p class="b" style="margin-top:28px">Save your best prompts. In a month, you will have your own library.</p>`,
         notes: 'Ask each teacher to write their Week 1 task on the prompt library sheet now. Suggest a staff WhatsApp group "AI prompts that worked" (no student data!).' },
-      { sec: 'close', title: 'Post-quiz & feedback', time: '2 min', html: `
-        ${head('Before you go', 'Two quick things')}
-        ${cards([
-          { ic: '📝', t: 'Post-session quiz', d: '5 questions, 2 minutes: the same as the start, so we can see what changed' },
-          { ic: '💬', t: 'Feedback', d: 'What will you try first? What should we improve?' },
-          { ic: '🎓', t: 'Certificate', d: 'Participation certificates are issued by MIT-WPU after the session' },
-        ], 3)}`,
-        notes: 'Hand out the post-quiz and feedback form (paper or the Google Form link the school prefers). Collect before teachers leave.\nCertificates: confirm with the school coordinator how names will be collected (paper sign-in sheet is simplest).' },
+      { sec: 'close', title: 'Post-quiz & feedback', time: '3 min', html: `
+        ${head('Before you go · scan now', 'Quiz → certificate in your inbox')}
+        <div class="grid" style="grid-template-columns:1fr 330px;gap:36px;align-items:center">
+          <div>${cards([
+            { t: '📝 Post-session quiz', d: '5 questions, 2 minutes. Score 3/5 or more.' },
+            { t: '🎓 Certificate by e-mail', d: 'Arrives within minutes (check Spam).' },
+            { t: '💬 Feedback form', d: 'On paper, before you leave.' },
+          ], 1)}</div>
+          <div style="text-align:center"><img src="${A.qrQuizTeachers}" alt="QR code to the teacher quiz" style="width:320px;border-radius:14px"><div class="small muted">Teacher quiz</div></div>
+        </div>`,
+        notes: 'Leave this slide up for 3 minutes. Teachers scan the QR with their phones, type their e-mail and name exactly as it should appear, and take the 5-question quiz. Certificates are generated and e-mailed automatically (score 3/5+).\nHand out the paper feedback form at the same time and collect it before teachers leave.\nIf the Wi-Fi is weak, teachers can do it on mobile data later today; the QR is also on the teachers page.' },
       { sec: 'close', title: 'Q&A', cls: 'dark', time: '2 min', html: `
         <div class="kick" style="margin-top:120px">Your turn</div><h1 style="font-size:84px">Questions?</h1>
         <p class="muted" style="font-size:34px">About tools, CBSE, students, privacy… or tomorrow's class.</p>`,

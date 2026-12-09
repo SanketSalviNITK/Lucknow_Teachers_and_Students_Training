@@ -165,7 +165,7 @@ print("handouts + data ok")
 # ---------- 4. single-file offline decks ----------
 def build_deck(slides_js, out, title, mode_key, teams=("House 1", "House 2", "House 3", "House 4"), school="Your School Name"):
     d = P("src/deck")
-    assets = {"qrStudents": b64("assets/img/qr-students.png"), "qrTeachers": b64("assets/img/qr-teachers.png"), "qrSite": b64("assets/img/qr-site.png")}
+    assets = {"qrStudents": b64("assets/img/qr-students.png"), "qrTeachers": b64("assets/img/qr-teachers.png"), "qrSite": b64("assets/img/qr-site.png"), "qrQuizTeachers": b64("assets/img/qr-quiz-teachers.png"), "qrQuizStudents": b64("assets/img/qr-quiz-students.png")}
     pre = "window.ASSETS = " + json.dumps(assets) + ";\nwindow.LTS = " + json.dumps(data, ensure_ascii=False) + ";\n"
     t = open(os.path.join(d, "template.html")).read()
     rep = {"%%TITLE%%": title, "%%SCHOOL%%": school, "%%TEAMS%%": json.dumps(list(teams)), "%%LOGO%%": b64("assets/img/mitwpu-logo.png"),

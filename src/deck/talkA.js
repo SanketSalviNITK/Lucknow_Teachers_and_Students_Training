@@ -259,7 +259,7 @@
       { sec: 'close', title: 'Thank you + QR', time: '1.5 min', html: `
         ${head('Keep exploring', 'Thank you, <span data-school></span>!')}
         <div class="grid" style="grid-template-columns:1fr 300px;gap:40px;align-items:center">
-          <div>${pts(['All 20 careers, the roadmap and study prompts are on the website', 'Scan the QR on your sheet at home or in the computer lab', 'Talk to your parents and teachers about your 2-year plan'], false)}
+          <div>${pts(['All 20 careers, the roadmap and study prompts are on the website', '<b>Earn your MIT-WPU certificate:</b> take the 5-question quiz on the students page (lab or home)', 'Talk to your parents and teachers about your 2-year plan'], false)}
           <p style="margin-top:20px;font-size:26px">Resource Person: <b>Dr. Sanket Salvi</b>, MIT-WPU</p></div>
           <div style="text-align:center"><img src="${A.qrStudents}" alt="QR code to the students page" style="width:280px;border-radius:12px"><div class="small muted">Students page</div></div>
         </div>`,
