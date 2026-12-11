@@ -1,23 +1,331 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calm Classroom · Aggression Management · MIT-WPU</title>
-<meta name="description" content="Aggression management for teachers: escalation curve, calming phrases, restorative questions, safe AI prompts and help lines. Dr. Sanket Salvi, MIT World Peace University, Pune.">
+<title>The Calm Classroom · Aggression Management for Teachers · MIT-WPU</title>
+<meta name="description" content="An interactive toolkit for teachers: the escalation curve, a scenario trainer, calm phrases by age, box breathing, a habit tracker, restorative questions, an incident-note builder, a safe AI prompt builder, parent messages, referral guidance and help lines. Dr. Sanket Salvi, MIT World Peace University, Pune.">
 <link rel="stylesheet" href="assets/css/site.css">
-<style>.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}.tbl td,.tbl th{border:1px solid #ead9db;padding:.55rem .7rem;text-align:left;vertical-align:top}.tbl th{background:#f6eeef}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}</style></head>
+<style>
+:root{--ok:#1f7a4a;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe8e7;--sea:#1f5f8b}
+.jump{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 1.2rem}.jump a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}.jump a:hover{border-color:var(--maroon);color:var(--maroon)}
+section.blk{scroll-margin-top:70px}
+.lead{font-size:1.05rem;color:var(--grey);margin:-.3rem 0 .9rem}
+video.op{width:100%;border-radius:14px;background:#000;display:block}
+.row2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+/* iceberg */
+.berg{position:relative;border-radius:16px;overflow:hidden;background:var(--sea);padding:0 1rem 1rem}.berg .sky{background:#e6f2fa;margin:0 -1rem;padding:1rem 1rem 1.1rem;border-bottom:6px solid #2f7fb0}
+.berg .tipb{margin:0 auto;max-width:520px;background:#fff;border:3px solid var(--maroon2);border-radius:12px;padding:.6rem .9rem;text-align:center;font-weight:700;cursor:pointer}
+.berg .wl{color:#cfe7f6;font-weight:700;font-size:.8rem;margin:.9rem 0 .4rem}
+.berg .layers{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.berg .ly{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:.55rem .7rem;cursor:pointer;transition:background .2s}
+.berg .ly b{color:#ffd36b;display:block}.berg .ly .more{display:none;font-size:.88rem;margin-top:.3rem;color:#e7f3fb}.berg .ly.open{background:rgba(255,255,255,.24)}.berg .ly.open .more{display:block}
+/* curve */
+.curvebox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem}
+.curvebox svg{width:100%;height:auto;display:block}
+.stg{cursor:pointer}.stg circle{transition:r .2s}
+.stg.on circle+circle{fill:var(--maroon2);stroke:#ffd36b;stroke-width:4}.stg:hover circle{r:46}.stg:hover circle+circle{r:15}
+.stpanel{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:.8rem}
+.stpanel .card{padding:.8rem 1rem}.stpanel .card b{display:block;color:var(--maroon);margin-bottom:.2rem}
+.say{background:var(--okbg);border-left:4px solid var(--ok)}.avoid{background:var(--badbg);border-left:4px solid var(--bad)}
+/* trainer */
+.lvl{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}.lvl button,.seg button{border:2px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:999px;padding:.35rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+.lvl button.on,.seg button.on{background:var(--maroon);color:#fff}
+.scn{font-size:1.08rem;font-weight:600;margin:.2rem 0 .8rem}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.45rem 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--maroon)}.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:.6rem;padding:.7rem .9rem;border-radius:10px;display:none}.fb.show{display:block}
+.score{font-weight:800;color:var(--maroon)}
+/* phrases */
+.ph{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.flipc{perspective:900px;cursor:pointer;min-height:118px}.flipc .in{position:relative;height:100%;min-height:118px;transition:transform .6s;transform-style:preserve-3d}
+.flipc.on .in{transform:rotateY(180deg)}.flipc .f,.flipc .k{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:.8rem 1rem;display:flex;flex-direction:column;justify-content:center}
+.flipc .f{background:var(--badbg);border:2px solid #f0c4c1}.flipc .k{background:var(--okbg);border:2px solid #b9e0c8;transform:rotateY(180deg)}
+.flipc small{font-weight:800;letter-spacing:.08em;font-size:.72rem;color:var(--grey)}
+.bank li{margin:.35rem 0}.cp{border:0;background:var(--soft);color:var(--maroon);border-radius:6px;font-size:.8rem;font-weight:700;padding:.15rem .5rem;cursor:pointer;margin-left:.3rem}
+/* breathing */
+.br{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1rem}
+.sqr{width:220px;height:220px;border:6px solid var(--maroon);border-radius:18px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:var(--maroon);text-align:center;transition:transform 4s ease-in-out,background 4s}
+.sqr.big{transform:scale(1.12);background:#fff3d6}
+.dotb{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--maroon2);top:-14px;left:-14px}
+/* tracker */
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:.3rem;margin:.5rem 0}.days button{aspect-ratio:1;border:2px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--grey)}
+.days button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#7fc8a9);width:0;transition:width .4s}
+/* forms */
+label.f{display:block;font-weight:700;margin:.55rem 0 .2rem;font-size:.95rem}
+input.t,select.t,textarea.t{width:100%;font:inherit;padding:.5rem .65rem;border:2px solid var(--line);border-radius:10px;background:#fff}
+textarea.t{min-height:76px}
+.out{white-space:pre-wrap;background:#1d1f26;color:#f3f3f3;border-radius:12px;padding:.9rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:80px}
+.warn{background:#fff4d6;border-left:4px solid var(--gold);padding:.55rem .8rem;border-radius:8px;margin-top:.6rem;display:none}.warn.show{display:block}
+.okm{background:var(--okbg);border-left:4px solid var(--ok);padding:.55rem .8rem;border-radius:8px;margin-top:.6rem;display:none}.okm.show{display:block}
+/* misc */
+.flag{border-left:5px solid var(--bad)}
+.tel{display:flex;align-items:center;gap:.8rem}.tel .n{font-size:1.5rem;font-weight:900;color:var(--maroon)}
+details.acc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:.5rem 0}details.acc summary{font-weight:700;cursor:pointer}
+.q5 li{margin:.4rem 0}.q5 .alt{color:var(--grey);font-size:.93rem;display:block}
+.qz .qq{margin:1rem 0 .3rem;font-weight:700}
+.dl{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (max-width:600px){.days{grid-template-columns:repeat(6,1fr)}.sqr{width:180px;height:180px}}
+</style></head>
 <body><main>
-<section class="hero"><div class="eyebrow">TEACHER TRAINING · AGGRESSION MANAGEMENT</div><h1>The calm classroom</h1>
-<p>Behaviour is communication. Connect before you correct. Everything from the session, in one place. <a href="handouts/calm-session-sheet.pdf" style="color:#fff;text-decoration:underline">Download the session sheet (PDF)</a>.</p></section>
-<h2>The escalation curve: know the stage, choose the move</h2>
-<div style="overflow-x:auto"><table class="tbl"><tr><th>Stage</th><th>What you see</th><th>What you do</th><th>Avoid</th></tr><tr><td><b>Calm</b></td><td>Settled, on task</td><td>Notice and praise; keep routines</td><td>Ignoring the calm child</td></tr><tr><td><b>Trigger</b></td><td>A change, a &#x27;no&#x27;, a tease, a hard task</td><td>Remove or reduce the trigger; pre-warn changes</td><td>Surprise demands in public</td></tr><tr><td><b>Agitation</b></td><td>Fidgeting, sighing, muttering, head down</td><td>Name the feeling; offer a break or a job</td><td>Sarcasm, &#x27;Calm down!&#x27;</td></tr><tr><td><b>Acceleration</b></td><td>Arguing, swearing, threats, pushing</td><td>Few words, low voice, two choices, give space</td><td>Arguing back, crowding, touching</td></tr><tr><td><b>Peak</b></td><td>Hitting, throwing, running</td><td>Safety first: move others, get a second adult</td><td>Restraining, hitting, shouting</td></tr><tr><td><b>De-escalation</b></td><td>Tired, confused, may cry</td><td>Stay quiet and nearby; water; no lecture</td><td>Demanding an apology now</td></tr><tr><td><b>Recovery</b></td><td>Calm again, may withdraw</td><td>Reconnect; then the 5 restorative questions</td><td>Punishing in public, holding a grudge</td></tr></table></div>
-<h2>Words that calm, words that inflame</h2>
-<div class="two"><div class="card" style="background:#f1faf4"><h3 style="margin-top:0">Calm</h3><p style="margin:.3rem 0">“I&#x27;m here to help.”</p><p style="margin:.3rem 0">“I can see you&#x27;re really angry.”</p><p style="margin:.3rem 0">“You can sit here or by the window, your choice.”</p><p style="margin:.3rem 0">“Let&#x27;s take a minute.”</p><p style="margin:.3rem 0">“We&#x27;ll talk when you&#x27;re ready.”</p><p style="margin:.3rem 0">“Which would help: water or a short walk?”</p></div>
-<div class="card" style="background:#fdf1f1"><h3 style="margin-top:0">Inflame</h3><p style="margin:.3rem 0">“Calm down!”</p><p style="margin:.3rem 0">“Why are you always like this?”</p><p style="margin:.3rem 0">“Wait till I call your parents.”</p><p style="margin:.3rem 0">“Everyone, look at him/her.”</p></div></div>
-<h2>Prevent every day</h2><div class="card"><ul style="margin:0"><li><b>Greet at the door</b>: name, smile, mood check</li><li><b>Predictable routines</b>: visual schedule; warn before changes</li><li><b>2 × 10</b>: 2 minutes a day for 10 days with one hard-to-reach child, not about studies</li><li><b>Calm corner / break plan</b>: a choice, never a punishment</li><li><b>Name feelings</b>: teach words for feelings at every age</li></ul></div>
-<h2>After the storm: 5 restorative questions</h2><div class="card"><ol style="margin:0"><li>What happened?</li><li>What were you thinking or feeling?</li><li>Who was affected, and how?</li><li>What do you need now?</li><li>What can we do to make it right?</li></ol></div>
-<h2>Refer the same day</h2><div class="card"><ul style="margin:0"><li>Talk of self-harm or suicide</li><li>Signs of abuse or neglect (report as per POCSO and school policy)</li><li>Weapons or serious injury</li><li>Repeated bullying (to the Anti-Bullying Committee)</li><li>Sudden change: withdrawal, falling grades, not eating</li></ul></div>
-<h2>AI as a planning partner (never use real names)</h2><div class="two"><div class='card'><h3 style='margin-top:0'>Social story (pre-primary/primary)</h3><p class='prompt' style='margin:0'>Act as an early-years counsellor. Write a short social story for a 5-year-old who bites when angry. Simple English with 3 Hindi words, mention our calm corner, no names. 8–10 short lines, a positive ending and one breathing step.</p><p style='margin:.6rem 0 0'><button class='btn small ghost' onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').querySelector('.prompt').textContent).then(()=>{this.textContent='Copied ✓'})">Copy prompt</button></p></div><div class='card'><h3 style='margin-top:0'>Role-play practice</h3><p class='prompt' style='margin:0'>Act as a teacher trainer. Write 3 short role-play scripts for teachers: a Class 7 student who shouts back in class, at three stages (agitation, acceleration, recovery). Show calm teacher responses with few words and two choices.</p><p style='margin:.6rem 0 0'><button class='btn small ghost' onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').querySelector('.prompt').textContent).then(()=>{this.textContent='Copied ✓'})">Copy prompt</button></p></div><div class='card'><h3 style='margin-top:0'>Calm parent message</h3><p class='prompt' style='margin:0'>Act as a class teacher. Draft a calm, respectful message to a parent about their child (student S14) pushing a classmate today. State facts, what we did, and a plan; invite a meeting. Under 90 words, in English and Hindi.</p><p style='margin:.6rem 0 0'><button class='btn small ghost' onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').querySelector('.prompt').textContent).then(()=>{this.textContent='Copied ✓'})">Copy prompt</button></p></div><div class='card'><h3 style='margin-top:0'>Behaviour support plan</h3><p class='prompt' style='margin:0'>Act as a school counsellor. Draft a one-page behaviour support plan for student S14 (Class 4) who hits when frustrated during maths. Include likely triggers, prevention steps, de-escalation steps and how to reward progress.</p><p style='margin:.6rem 0 0'><button class='btn small ghost' onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').querySelector('.prompt').textContent).then(()=>{this.textContent='Copied ✓'})">Copy prompt</button></p></div></div>
-<p class="muted">AI drafts, you decide. Use codes (S14), not names, photos or family details. AI is not a counsellor: serious concerns go to people, the same day.</p>
-<h2>Law and help lines</h2><div class="card"><ul style="margin:0"><li><b>RTE Act 2009, Section 17</b>: No physical punishment or mental harassment of any child; a punishable offence.</li><li><b>MoE advisory (2014)</b>: Guidelines for eliminating corporal punishment in schools.</li><li><b>CBSE Circular Acad-17/2015</b>: Anti-Bullying Committee and a bullying-prevention plan in every school.</li><li><b>NCPCR guidelines (2024)</b>: Preventing bullying and cyber-bullying in schools.</li></ul>
-<p style="margin:.8rem 0 0"><b>Tele-MANAS</b> 14416 or 1800-891-4416 · free, 24×7 · <b>Childline</b> 1098 · <b>Emergency</b> 112</p></div>
-<p class="muted">General information for teachers, not legal or medical advice. Follow your school's policy and involve the school counsellor.</p>
-</main><script src="assets/js/data.js"></script><script src="assets/js/site.js"></script><script>LTSUI.header('calm');</script></body></html>
+<section class="hero"><div class="eyebrow">TEACHER TRAINING · AGGRESSION MANAGEMENT IN SCHOOL</div>
+<h1>The Calm Classroom</h1>
+<p>Behaviour is communication. Connect before you correct. Everything from the session, made interactive: practise, plan and keep coming back to it.</p>
+<p style="margin-top:.9rem" class="dl"><a class="btn" href="#trainer">🎯 Try the scenario trainer</a><a class="btn ghost" style="background:#fff" href="handouts/calm-session-sheet.pdf">📄 Session sheet (PDF)</a></p></section>
+
+<nav class="jump" aria-label="Sections">
+<a href="#watch">▶ Watch</a><a href="#understand">🧊 Understand</a><a href="#curve">📈 The curve</a><a href="#trainer">🎯 Trainer</a><a href="#phrases">💬 Phrases</a><a href="#breathe">🫁 Breathe</a><a href="#prevent">🌱 Prevent</a><a href="#repair">🤝 Repair</a><a href="#record">📝 Record</a><a href="#ai">🤖 AI prompts</a><a href="#parents">👪 Parents</a><a href="#refer">🚩 Refer & help</a><a href="#quiz">✅ Self-check</a><a href="#you">💛 You</a>
+</nav>
+
+<section class="blk" id="watch"><h2>▶ Watch: the 62-second opener</h2>
+<video class="op" src="decks/talkC_opener.mp4" controls preload="metadata" playsinline></video>
+<p class="muted small">Paper-cutout animation; all situations and names are invented.</p></section>
+
+<section class="blk" id="understand"><h2>🧊 Understand: what is under the water?</h2>
+<p class="lead">We see the tip. The child is living the rest. Tap each layer.</p>
+<div class="berg">
+ <div class="sky"><div class="tipb">What we see: hitting · shouting · biting · threats · throwing · defiance</div></div>
+ <div class="wl">≈ waterline: tap a layer</div>
+ <div class="layers" id="layers"></div>
+</div>
+<div class="row2" style="margin-top:1rem">
+ <div class="card"><h3>✋ The "flipped lid"</h3><p>Make a fist with your thumb tucked inside. The thumb is the <b>emotional brain</b>; the fingers are the <b>thinking brain</b>. When a child is flooded, the fingers lift: the lid flips. Reasoning, rules and consequences cannot reach them.</p><p><b>So: calm first, lesson later.</b> Your low voice helps the lid come back down.</p></div>
+ <div class="card"><h3>🔥 Hot or ❄️ cold?</h3><p><b>Reactive ("hot")</b> aggression is sudden and emotional: reduce triggers and teach coping. <b>Proactive ("cold")</b> aggression is planned, often bullying: clear limits, supervision and protection for the target.</p><p class="muted">Most classroom aggression is hot. Bullying is usually cold: it goes to the Anti-Bullying Committee.</p></div>
+</div></section>
+
+<section class="blk" id="curve"><h2>📈 The escalation curve: know the stage, choose the move</h2>
+<p class="lead">Tap a stage. The earlier you act, the easier it is.</p>
+<div class="curvebox">
+<svg viewBox="0 0 1000 260" role="img" aria-label="Escalation curve with seven stages">
+ <path d="M 30 230 C 160 230, 230 220, 310 180 S 450 40, 500 30 S 640 90, 720 170 S 900 232, 980 230" fill="none" stroke="#e0203f" stroke-width="8" stroke-linecap="round"/>
+ <g id="stgs"></g>
+</svg>
+<div class="lvl" id="stchips" style="margin-top:.7rem"></div><div class="stpanel" id="stp"></div></div></section>
+
+<section class="blk" id="trainer"><h2>🎯 What would you do? Scenario trainer</h2>
+<p class="lead">Pick your level, then choose a response. You get feedback on every choice. <span class="score" id="sc"></span></p>
+<div class="lvl" id="lv"></div>
+<div class="card"><div class="muted small" id="scnum"></div><div class="scn" id="scn"></div><div id="opts"></div><div class="fb" id="fb"></div>
+<p style="margin-top:.8rem"><button class="btn" id="next">Next scenario →</button></p></div></section>
+
+<section class="blk" id="phrases"><h2>💬 Flip the phrase</h2>
+<p class="lead">Tap a card: the phrase that inflames turns into one that calms.</p>
+<div class="ph" id="flips"></div>
+<h3 style="margin-top:1.4rem">Phrase bank by age</h3>
+<div class="seg" id="phseg" style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0"></div>
+<div class="card"><ul class="bank" id="bank"></ul></div></section>
+
+<section class="blk" id="breathe"><h2>🫁 Breathe: for you, and older students</h2>
+<div class="row2"><div class="card br">
+ <div class="sqr" id="sqr"><div class="dotb" id="dotb"></div><span id="brl">Box breathing</span></div>
+ <div><button class="btn" id="brgo">Start 1 minute</button> <button class="btn ghost" id="brstop">Stop</button></div>
+ <div class="muted small">In 4 · hold 4 · out 4 · hold 4. Use it before a hard class, or before you respond.</div></div>
+ <div class="card"><h3>5-4-3-2-1 grounding</h3><p>When you or a student feels overwhelmed, name:</p>
+ <ol><li><b>5</b> things you can see</li><li><b>4</b> things you can touch</li><li><b>3</b> things you can hear</li><li><b>2</b> things you can smell</li><li><b>1</b> thing you can taste, or one kind thing to say to yourself</li></ol>
+ <h3>For little ones</h3><p><b>Balloon breath:</b> hands on tummy, breathe in to blow up the balloon, out slowly to let it float away. <b>Smell the flower, blow the candle.</b></p></div></div></section>
+
+<section class="blk" id="prevent"><h2>🌱 Prevent: the 5 daily habits</h2>
+<div class="row2">
+ <div class="card"><h3>My 30-day habit tracker</h3><p class="muted small">Tap a day when you did at least one habit. Saved on this phone only.</p>
+ <select class="t" id="hsel"><option>Greet every child at the door</option><option>Predictable routines; warn before changes</option><option>2 × 10 with one hard-to-reach child</option><option>Calm corner or break plan</option><option>Teach a feeling word</option></select>
+ <div class="days" id="days"></div><div class="bar"><i id="hbar"></i></div><p class="small muted" id="hcount"></p></div>
+ <div class="card"><h3>The habits, in one line each</h3>
+ <p><b>Greet at the door:</b> name, smile, a 2-second mood check.</p>
+ <p><b>Predictable routines:</b> a visual schedule; warn before changes ("In 5 minutes we tidy up").</p>
+ <p><b>2 × 10:</b> 2 minutes a day, 10 days in a row, with one child you find hard to reach, about anything but studies.</p>
+ <p><b>Calm corner:</b> a place to reset, offered as a choice, never as a punishment.</p>
+ <p><b>Name feelings:</b> "You look frustrated." A child who can say it needs to hit less.</p></div></div>
+<h3 style="margin-top:1.2rem">Set up a calm corner for your age group</h3>
+<details class="acc"><summary>🧸 Pre-primary</summary><p>A cushion or soft mat, a feelings poster with faces, a sand timer, a squeeze ball, two picture cards ("I need a hug", "I need space"). Practise using it when everyone is calm.</p></details>
+<details class="acc"><summary>🎒 Primary</summary><p>A corner with a chair, breathing card (balloon/star breathing), feelings chart, colouring sheets, a 3-minute sand timer. Rule: you can choose to go; you come back when ready.</p></details>
+<details class="acc"><summary>📱 Middle</summary><p>A "reset seat" by the window or a pass to step outside the door for 2 minutes. A card with 3 options: breathe, write it down, ask to talk later. Respect privacy.</p></details>
+<details class="acc"><summary>🎧 Senior</summary><p>An agreed signal (a card on the desk) for "I need 2 minutes". A short walk to drink water. A follow-up chat offer. Treat it as self-management, a life skill.</p></details>
+<h3 style="margin-top:1.2rem">Turn "No…" rules into "We…" rules</h3>
+<div class="row2"><div class="card"><label class="f" for="rin">Instead of "No…", what do we DO?</label><input class="t" id="rin" value="keep our hands safe">
+<label class="f" for="rout2">When feelings are big, we can…</label><input class="t" id="rout2" value="squeeze the cushion or ask for help">
+<p style="margin:.7rem 0 .3rem"><b>Your rule:</b></p><div class="out" id="rule" style="font-family:inherit;font-size:1.05rem"></div><p><button class="btn small" data-copy="rule">Copy</button></p></div>
+<div class="card"><b>Examples</b><p>"No hitting!" → <i>We keep our hands safe. When we are angry, we squeeze the cushion or ask for help.</i></p><p>"No shouting!" → <i>We use a calm voice. If we are upset, we raise the red card.</i></p><p>"No phones!" → <i>We keep phones in the basket in class so we can focus together.</i></p></div></div></section>
+
+<section class="blk" id="repair"><h2>🤝 Repair: the 5 restorative questions</h2>
+<p class="lead">Only when everyone is calm. Choose the age to see child-friendly wording.</p>
+<div class="seg" id="rqseg" style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0"></div>
+<div class="card"><ol class="q5" id="rq"></ol><p class="muted small">Replace "Why did you do that?": children cannot answer it when they feel ashamed. Talk to the child who was hurt as well.</p></div></section>
+
+<section class="blk" id="record"><h2>📝 Record: incident note builder</h2>
+<p class="lead">Facts, not labels. The note can follow a child for years.</p>
+<div class="row2"><div class="card">
+ <label class="f" for="n1">When and where</label><input class="t" id="n1" placeholder="e.g. 11:40, maths, Class 5B">
+ <label class="f" for="n2">What happened just before (trigger)</label><input class="t" id="n2" placeholder="e.g. asked to start the worksheet">
+ <label class="f" for="n3">What the child did and said (observable)</label><textarea class="t" id="n3" placeholder='e.g. said "I can&#39;t do this", tore the sheet, pushed a desk'></textarea>
+ <label class="f" for="n4">What I did</label><textarea class="t" id="n4" placeholder="e.g. moved the other child, offered two choices"></textarea>
+ <label class="f" for="n5">Outcome</label><input class="t" id="n5" placeholder="e.g. calm in 5 minutes, sat by the window">
+ <label class="f" for="n6">Follow-up</label><input class="t" id="n6" placeholder="e.g. talked at lunch; parents informed; counsellor">
+ <p class="small muted">Use a code (S14), not the child's name, if you share this note digitally.</p></div>
+ <div><div class="out" id="nout"></div><div class="warn" id="nwarn"></div><p style="margin-top:.6rem"><button class="btn small" data-copy="nout">Copy note</button></p></div></div></section>
+
+<section class="blk" id="ai"><h2>🤖 AI prompt builder: safe by design</h2>
+<p class="lead">AI drafts, you decide. Never type a child's name, photo, phone number, family details or diagnosis.</p>
+<div class="row2"><div class="card">
+ <label class="f" for="a1">I want…</label><select class="t" id="a1"></select>
+ <label class="f" for="a2">For</label><select class="t" id="a2"><option>pre-primary (age 3–5)</option><option>primary (Classes 1–5)</option><option>middle school (Classes 6–8)</option><option>senior school (Classes 9–12)</option></select>
+ <label class="f" for="a3">Language</label><select class="t" id="a3"><option>simple English</option><option>English with a few Hindi words</option><option>Hindi</option><option>English and Hindi, side by side</option></select>
+ <label class="f" for="a4">Situation (use a code like S14, no names)</label><textarea class="t" id="a4">student S14 hits classmates when frustrated during group work</textarea></div>
+ <div><div class="out" id="aout"></div><div class="warn" id="awarn"></div><div class="okm" id="aok">✓ No personal details detected. Still read the output before you use it.</div>
+ <p style="margin-top:.6rem" class="dl"><button class="btn small" data-copy="aout">Copy prompt</button><a class="btn small ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn small ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a class="btn small ghost" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a></p>
+ <div class="card" style="margin-top:.6rem"><b>Check every output</b><br>☐ Is it true and age-appropriate? ☐ Is the tone kind? ☐ Does it fit our school and culture? ☐ Would I sign my name under it?</div></div></div></section>
+
+<section class="blk" id="parents"><h2>👪 Talking to parents</h2>
+<p class="lead">Calm, factual, with a plan: a partnership, not a complaint. Edit the brackets before you send.</p>
+<div class="seg" id="pseg" style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0"></div>
+<div class="row2"><div class="card"><b>English</b><div class="out" id="pen" style="background:#fff;color:var(--ink);border:1px solid var(--line)"></div><p><button class="btn small" data-copy="pen">Copy</button></p></div>
+<div class="card"><b>हिन्दी</b><div class="out" id="phi" style="background:#fff;color:var(--ink);border:1px solid var(--line);font-family:inherit"></div><p><button class="btn small" data-copy="phi">Copy</button></p></div></div>
+<details class="acc"><summary>Meeting tips</summary><ul><li>Start with something positive about the child.</li><li>Share facts (what, when, what you did), not labels.</li><li>Ask: "What works at home when he is upset?"</li><li>Agree on one shared strategy and a date to review.</li><li>If parents encourage hitting back, explain the school's rule kindly and offer the calm alternatives; involve the counsellor.</li></ul></details></section>
+
+<section class="blk" id="refer"><h2>🚩 When to refer, and where to get help</h2>
+<div class="row2"><div class="card flag"><h3>Refer the same day to the Principal and counsellor</h3><ul><li>Talk of self-harm or suicide</li><li>Signs of abuse or neglect: listen, do not investigate, report as per POCSO and school policy</li><li>Weapons or serious injury</li><li>Repeated bullying: the Anti-Bullying Committee</li><li>Sudden change: withdrawal, falling grades, not eating</li></ul></div>
+<div class="card"><h3>When it becomes unsafe</h3><ol><li>Move other children away: "Everyone, line up by the door with me."</li><li>Get a second adult (a reliable student, the intercom, an agreed signal).</li><li>Remove dangerous objects only if safe.</li><li>Never restrain or hit a child. Use space and time.</li><li>Afterwards: inform the Principal, record facts, follow up.</li></ol></div></div>
+<div class="grid" style="margin-top:1rem">
+ <a class="card tel" href="tel:14416" style="text-decoration:none;color:inherit"><span class="n">14416</span><span><b>Tele-MANAS</b><br><span class="small muted">Free mental-health support, 24×7 · also 1800-891-4416</span></span></a>
+ <a class="card tel" href="tel:1098" style="text-decoration:none;color:inherit"><span class="n">1098</span><span><b>Childline</b><br><span class="small muted">Children in need of care and protection</span></span></a>
+ <a class="card tel" href="tel:112" style="text-decoration:none;color:inherit"><span class="n">112</span><span><b>Emergency</b><br><span class="small muted">Police, fire, ambulance</span></span></a></div>
+<h3 style="margin-top:1.2rem">What the law and CBSE say</h3>
+<div class="grid"><div class="card"><b>RTE Act 2009, Section 17</b><p class="small">No child shall be subjected to physical punishment or mental harassment; it is a punishable offence.</p></div>
+<div class="card"><b>MoE advisory (2014)</b><p class="small">Guidelines for eliminating corporal punishment in schools.</p></div>
+<div class="card"><b>CBSE Circular Acad-17/2015</b><p class="small">Every school should have an Anti-Bullying Committee and a bullying-prevention plan.</p></div>
+<div class="card"><b>NCPCR guidelines (2024)</b><p class="small">Preventing bullying and cyber-bullying in schools.</p></div></div>
+<p class="small muted">General information for teachers, not legal or medical advice. Follow your school's policy and involve the school counsellor.</p></section>
+
+<section class="blk" id="quiz"><h2>✅ Self-check: 6 questions</h2>
+<div class="card qz" id="qz"></div><p class="score" id="qzs"></p></section>
+
+<section class="blk" id="you"><h2>💛 You: the most powerful tool in the room</h2>
+<div class="grid"><div class="card"><h3>Before a hard class</h3><p>Three box breaths at the door. Decide your first calm sentence in advance.</p></div>
+<div class="card"><h3>When you feel the heat</h3><p>Lower your voice on purpose. Step back half a pace. It is okay to say "I need a minute" and ask a colleague to cover.</p></div>
+<div class="card"><h3>After a tough day</h3><p>Talk to a colleague, not just about the child but about how you feel. One kind sentence to yourself. If it keeps building up, Tele-MANAS 14416 is for teachers too.</p></div>
+<div class="card"><h3>My one commitment</h3><textarea class="t" id="commit" placeholder="For the next 30 days, I will…"></textarea><p class="small muted">Saved on this phone only.</p></div></div>
+<h2>⬇ Downloads</h2>
+<div class="dl"><a class="btn" href="handouts/calm-session-sheet.pdf">📄 Session sheet (1 A4, double-sided)</a><a class="btn ghost" href="pptx/Aggression-Management-in-School-90min.pptx">📊 Slides (PowerPoint)</a><a class="btn ghost" href="decks/talkC_opener.mp4" download>🎬 Opening video (MP4)</a><a class="btn ghost" href="decks/talkC_aggression.html">🖥 Interactive slides</a></div>
+<h3 style="margin-top:1.2rem">Official sources</h3>
+<ul><li><a href="https://telemanas.mohfw.gov.in/" target="_blank" rel="noopener">Tele-MANAS (Ministry of Health and Family Welfare)</a></li><li><a href="https://manodarpan.education.gov.in/" target="_blank" rel="noopener">Manodarpan (Ministry of Education): psychosocial support for students and teachers</a></li><li><a href="https://ncpcr.gov.in/" target="_blank" rel="noopener">NCPCR: National Commission for Protection of Child Rights</a></li><li><a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">CBSE: circulars on safety and anti-bullying</a></li></ul>
+</section>
+</main>
+<script src="assets/js/data.js"></script><script src="assets/js/site.js"></script>
+<script>
+LTSUI.header('calm');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const store={get(k,d){try{const v=localStorage.getItem('calm_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('calm_'+k,JSON.stringify(v))}catch(e){}}};
+function copyText(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fb());else fb();
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(document.getElementById(b.dataset.copy).textContent,b);const c=e.target.closest('.cp');if(c)copyText(c.dataset.t,c)});
+// ---- iceberg
+const LAY=[['Fear','of failing, of being hurt, of being laughed at','Try: lower the stakes ("Just try the first one"), private correction.'],['Shame','embarrassed in front of peers','Try: talk privately; never correct with an audience.'],['Body needs','hunger, poor sleep, illness, heat','Try: water, a snack break, check in with parents about sleep.'],['Home stress','conflict, loss, a new sibling, a move','Try: extra connection (2 × 10); inform the counsellor.'],['Learning difficulty','cannot read or follow the task','Try: chunk the task, check understanding; refer for assessment.'],['Being bullied','hurt children often hurt others','Try: ask gently, watch break times; Anti-Bullying Committee.'],['Sensory overload','noise, crowding, bright light','Try: a quieter seat, warnings before loud transitions.'],['Need for control','or for attention and belonging','Try: give two choices and a classroom job; notice good moments.']];
+$('#layers').innerHTML=LAY.map(([t,d,m])=>`<div class="ly" tabindex="0"><b>${t}</b>${d}<div class="more">${m}</div></div>`).join('');
+$('#layers').addEventListener('click',e=>{const l=e.target.closest('.ly');if(l)l.classList.toggle('open')});
+// ---- curve
+const ST=[['Calm',60,229,'Settled, on task','Notice and praise; keep routines; build relationships','"Great focus, team."','Ignoring the calm child'],
+['Trigger',250,200,'A change, a "no", a tease, a hard task','Remove or reduce the trigger; pre-warn changes','"In 2 minutes we switch to maths."','Surprise demands in public'],
+['Agitation',360,130,'Fidgeting, sighing, muttering, head down','Name the feeling; offer a break or a job','"You look frustrated. Want to take the register to the office?"','Sarcasm, "Calm down!"'],
+['Acceleration',430,62,'Arguing, swearing, threats, pushing','Few words, low voice, two choices, give space','"You can sit here or by the window. Your choice."','Arguing back, crowding, touching, audience'],
+['Peak',500,30,'Hitting, throwing, running','Safety first: move others, get a second adult','"Everyone, line up by the door with me."','Restraining, hitting, shouting, lecturing'],
+['De-escalation',640,110,'Tired, confused, may cry','Stay quiet and nearby; water; no lecture','"Take your time. I\'m here."','Demanding an apology now'],
+['Recovery',860,226,'Calm again, may withdraw','Reconnect; then the 5 restorative questions','"Can we talk about what happened?"','Punishing in public, holding a grudge']];
+$('#stgs').innerHTML=ST.map(([n,x,y],i)=>`<g class="stg" data-i="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="46" fill="transparent" stroke="none"/><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#7a1f2b" stroke-width="4"/><text x="${x}" y="${y+(y<120?-22:34)}" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2328">${i+1} ${n}</text></g>`).join('');
+$('#stchips').innerHTML=ST.map(([n],i)=>`<button data-i="${i}">${i+1} ${n}</button>`).join('');$('#stchips').onclick=e=>{const b=e.target.closest('button');if(b)showStage(+b.dataset.i)};
+function showStage(i){document.querySelectorAll('.stg').forEach((g,k)=>g.classList.toggle('on',k===i));document.querySelectorAll('#stchips button').forEach((g,k)=>g.classList.toggle('on',k===i));const s=ST[i];
+  $('#stp').innerHTML=`<div class="card"><b>${i+1} · ${s[0]}: what you see</b>${s[3]}</div><div class="card"><b>What you do</b>${s[4]}</div><div class="card say"><b>Say</b>${s[5]}</div><div class="card avoid"><b>Avoid</b>${s[6]}</div>`}
+$('#stgs').addEventListener('click',e=>{const g=e.target.closest('.stg');if(g)showStage(+g.dataset.i)});showStage(2);
+// ---- trainer
+const SC={'Pre-primary':[
+ ['A 4-year-old bites a friend who took her toy. The friend is crying.',[['Make the biter say sorry right away, in front of the class.',0,'Forced, public apologies add shame and rarely teach. She cannot reflect while flooded.'],['Comfort the hurt child first, then kneel and say calmly: "Biting hurts. You wanted the toy." Offer the calm cushion.',1,'Yes: safety and comfort first, name the need, give a calm alternative. Teach "gentle hands" later when she is calm.'],['Bite her arm gently so she learns how it feels.',0,'Never. It is physical punishment (RTE Section 17) and teaches that biting is how adults solve problems.']]],
+ ['A child throws blocks across the room every day at tidy-up time.',[['Warn before the change: "Two more minutes, then blocks go to sleep in the box." Give him a tidy-up job.',1,'Transitions are a big trigger. A warning plus a job gives predictability and control.'],['Take away outdoor play for the week.',0,'Long, delayed punishments do not connect to the behaviour for young children and remove a key regulation tool.'],['Ignore it; he will grow out of it.',0,'Ignoring unsafe throwing is risky. Prevention plus a calm, consistent response works better.']]]],
+'Primary':[
+ ['A Class 3 boy pushes another child in the lunch line, then starts crying.',[['Shout "Stop it!" and send him to the Principal.',0,'He is already flooded and scared. Shouting raises the heat; the Principal is for serious or repeated cases.'],['Separate them gently, check the hurt child, then: "You look upset. Come stand with me." Talk after lunch.',1,'Yes: safety, connection, then the restorative talk once both are calm.'],['Make both boys stand in the corner.',0,'Punishing both without understanding misses the trigger and the need.']]],
+ ['A Class 4 girl tears her worksheet whenever reading time starts.',[['Notice the pattern; quietly check if the reading level is too hard; give her a buddy or a shorter first task.',1,'The trigger is predictable: the task. Look under the water for a learning difficulty and refer for assessment if needed.'],['Make her copy the worksheet again three times.',0,'This increases the very thing she fears and links reading with punishment.'],['Tell the class she is being "naughty again".',0,'Public labelling adds shame and often makes behaviour worse.']]]],
+'Middle':[
+ ['A Class 7 girl shouts back when you ask her to stop talking. The class goes quiet and watches.',[['Win the argument now, or the class will lose respect for you.',0,'A public power struggle usually escalates. Her "audience" pushes her to save face.'],['Stay calm, low voice: "Let\'s talk after class." Continue teaching. Talk privately later.',1,'Yes: remove the audience, avoid the power struggle, keep the lesson moving, repair later.'],['Send her out and tell her parents she is disrespectful.',0,'Sending out may be needed for safety, but a label-based message to parents rarely helps. Start with facts and a plan.']]],
+ ['A student shows you a group-chat screenshot: classmates calling a boy a "loser" and sharing a video.',[['Tell her to ignore it; it happened outside school hours.',0,'Cyber-bullying affects school life and safety. Schools are expected to act (NCPCR 2024 guidelines).'],['Thank her, reassure her, check on the boy privately, and report to the Anti-Bullying Committee and the counsellor the same day.',1,'Yes: protect the target, involve the committee, and keep the reporting student safe.'],['Read the messages aloud in class so everyone learns.',0,'That spreads the content and humiliates the target again.']]]],
+'Senior':[
+ ['A Class 11 student slams his desk after a low test score and says "This is pointless."',[['"That score really hurts, I get it. Step out for 2 minutes and come back." Review the test together later.',1,'Yes: name the feeling, offer a short break, plan a constructive follow-up.'],['"With that attitude you will fail the boards."',0,'Threats about the future add pressure to a student already flooded with exam stress.'],['Ignore it completely.',0,'Better than escalating, but you miss the chance to connect and check for exam stress.']]],
+ ['A Class 12 student, usually calm, says in anger: "Sometimes I feel like ending it all."',[['Treat it as a joke so as not to make it a big deal.',0,'Always take talk of self-harm seriously.'],['Stay calm, stay with the student, listen without judgment, and inform the Principal and counsellor the same day. Share Tele-MANAS 14416.',1,'Yes: this is a red flag. Listen, do not promise secrecy, and refer immediately.'],['Promise to keep it a secret so the student keeps trusting you.',0,'You cannot keep a safety risk secret. Explain kindly that you need to involve people who can help.']]]]};
+let lvl=store.get('lvl','Primary'),idx=0,score=store.get('score',{ok:0,n:0});
+$('#lv').innerHTML=Object.keys(SC).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('#lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.k;idx=0;store.set('lvl',lvl);renderSc()};
+function renderSc(){document.querySelectorAll('#lv button').forEach(b=>b.classList.toggle('on',b.dataset.k===lvl));const list=SC[lvl],[q,opts]=list[idx%list.length];
+  $('#scnum').textContent=`${lvl} · scenario ${idx%list.length+1} of ${list.length}`;$('#scn').textContent=q;$('#fb').className='fb';
+  $('#opts').innerHTML=opts.map(([t],i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(t)}</button>`).join('');
+  $('#sc').textContent=score.n?`Score: ${score.ok}/${score.n}`:''}
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||$('#opts').dataset.done==='1')return;const[,opts]=SC[lvl][idx%SC[lvl].length],i=+b.dataset.i,o=opts[i];
+  b.classList.add(o[1]?'right':'wrong');if(!o[1])$('#opts').children[opts.findIndex(x=>x[1])].classList.add('right');
+  $('#fb').className='fb show '+(o[1]?'say':'avoid');$('#fb').innerHTML=(o[1]?'<b>Good call.</b> ':'<b>Think again.</b> ')+esc(o[2]);
+  score.n++;if(o[1])score.ok++;store.set('score',score);$('#sc').textContent=`Score: ${score.ok}/${score.n}`;$('#opts').dataset.done='1'};
+$('#next').onclick=()=>{idx++;if(idx%SC[lvl].length===0){const ks=Object.keys(SC);lvl=ks[(ks.indexOf(lvl)+1)%ks.length];idx=0}$('#opts').dataset.done='0';renderSc()};
+renderSc();
+// ---- phrases
+const FL=[['Calm down!','I can see you\'re upset. I\'m here.'],['Why are you always like this?','Something\'s hard today. Want to tell me?'],['Wait till I call your parents!','Let\'s sort this out together first.'],['Everyone, look at him!','(privately) Come and stand with me for a minute.'],['Stop crying, you\'re not a baby.','It\'s okay to feel sad. Take a breath with me.'],['Get out of my class!','Take 2 minutes by the door, then come back.'],['How many times do I have to tell you?','Let\'s check the plan together. What\'s the first step?'],['You\'re so rude.','That sounded angry. Try telling me again, calmly.']];
+$('#flips').innerHTML=FL.map(([a,b])=>`<div class="flipc" tabindex="0"><div class="in"><div class="f"><small>INFLAMES · tap</small>"${esc(a)}"</div><div class="k"><small>CALMS</small>"${esc(b)}"</div></div></div>`).join('');
+$('#flips').onclick=e=>{const c=e.target.closest('.flipc');if(c)c.classList.toggle('on')};
+const BANK={'Pre-primary':['Gentle hands, please.','You wanted the toy. Let\'s ask together.','Big feeling! Let\'s blow out the candle.','Do you want the cushion or a hug?','I will keep you safe.'],'Primary':['You look frustrated. I\'m here.','Do you want to take a break or try one more?','Let\'s fix it together.','First we breathe, then we talk.','You\'re not in trouble. I want to understand.'],'Middle':['Let\'s talk after class, just us.','I hear you. Give me a minute to think about it.','You can sit here or by the window.','I\'m on your side, even when I say no.','What would help right now?'],'Senior':['That really hurts, I get it.','Step out for 2 minutes and come back.','You don\'t have to explain now. We\'ll talk later.','What do you need from me?','One bad day doesn\'t decide your future.']};
+let phl='Primary';$('#phseg').innerHTML=Object.keys(BANK).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function rb(){document.querySelectorAll('#phseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===phl));$('#bank').innerHTML=BANK[phl].map(t=>`<li>"${esc(t)}" <button class="cp" data-t="${esc(t)}">copy</button></li>`).join('')}
+$('#phseg').onclick=e=>{const b=e.target.closest('button');if(b){phl=b.dataset.k;rb()}};rb();
+// ---- breathing
+let brT=null,brStep=0;const sq=$('#sqr'),dot=$('#dotb'),lbl=$('#brl'),POS=[['-14px','-14px'],['calc(100% - 8px)','-14px'],['calc(100% - 8px)','calc(100% - 8px)'],['-14px','calc(100% - 8px)']];
+dot.style.transition='left 4s linear, top 4s linear';
+function brTick(){const s=brStep%4;lbl.textContent=['Breathe in · 4','Hold · 4','Breathe out · 4','Hold · 4'][s];const p=POS[(s+1)%4];dot.style.left=p[0];dot.style.top=p[1];sq.classList.toggle('big',s<2);brStep++;if(brStep>=16)brStop()}
+function brStop(){clearInterval(brT);brT=null;brStep=0;lbl.textContent='Well done 💛';sq.classList.remove('big')}
+$('#brgo').onclick=()=>{if(brT)return;dot.style.transition='none';dot.style.left=POS[0][0];dot.style.top=POS[0][1];void dot.offsetWidth;dot.style.transition='left 4s linear, top 4s linear';brTick();brT=setInterval(brTick,4000)};$('#brstop').onclick=brStop;
+// ---- tracker
+function rt(){const k='h_'+$('#hsel').selectedIndex,d=store.get(k,[]);$('#days').innerHTML=Array.from({length:30},(_,i)=>`<button class="${d.includes(i)?'on':''}" data-d="${i}">${i+1}</button>`).join('');$('#hbar').style.width=(d.length/30*100)+'%';$('#hcount').textContent=`${d.length} of 30 days${d.length>=10?' · keep going! 🌱':''}`}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k='h_'+$('#hsel').selectedIndex,d=store.get(k,[]),i=+b.dataset.d,j=d.indexOf(i);j<0?d.push(i):d.splice(j,1);store.set(k,d);rt()};$('#hsel').onchange=rt;rt();
+// ---- repair questions
+const RQ={'Pre-primary':[['What happened?','Show me what happened (use toys or pictures).'],['How were you feeling?','Point to the face: happy, sad, angry, scared.'],['Who got hurt?','How does your friend feel now?'],['What do you need?','A hug? Water? A quiet minute?'],['How can we make it better?','Give the toy back, or draw a sorry card?']],'Primary':[['What happened?','Tell me from the start.'],['What were you thinking or feeling?','What was going on inside you?'],['Who was affected, and how?','How do you think he felt?'],['What do you need now?','What would help you right now?'],['What can we do to make it right?','What will you try next time you feel like that?']],'Middle':[['What happened?','Walk me through it. I want to hear your side.'],['What were you thinking at the time?','And how do you feel about it now?'],['Who has been affected?','In what way?'],['What do you need to move on?','Is there anything going on that I should know about?'],['What needs to happen to make things right?','What would you do differently?']],'Senior':[['What happened?','I want to understand, not judge.'],['What was going through your mind?','What pressure were you under?'],['Who has been affected by what happened?','Including you.'],['What support do you need?','From me, from the school, from home?'],['What could repair this?','What is your plan if it builds up again?']]};
+let rql='Primary';$('#rqseg').innerHTML=Object.keys(RQ).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function rr(){document.querySelectorAll('#rqseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===rql));$('#rq').innerHTML=RQ[rql].map(([a,b])=>`<li><b>${esc(a)}</b><span class="alt">${esc(b)}</span></li>`).join('')}
+$('#rqseg').onclick=e=>{const b=e.target.closest('button');if(b){rql=b.dataset.k;rr()}};rr();
+// ---- incident note
+const LABELS=/\b(always|never|aggressive|rude|naughty|bad|lazy|liar|violent|attention[- ]seeking|spoilt|spoiled|troublemaker|disrespectful|hopeless|again as usual)\b/gi;
+function nb(){const v=i=>$('#n'+i).value.trim();const lines=[v(1)&&`When/where: ${v(1)}`,v(2)&&`Before (trigger): ${v(2)}`,v(3)&&`Behaviour: ${v(3)}`,v(4)&&`Action taken: ${v(4)}`,v(5)&&`Outcome: ${v(5)}`,v(6)&&`Follow-up: ${v(6)}`].filter(Boolean);
+  $('#nout').textContent=lines.length?'INCIDENT NOTE\n'+lines.join('\n'):'Fill in the boxes: your factual note appears here.';
+  const all=[1,2,3,4,5,6].map(v).join(' '),hits=[...new Set((all.match(LABELS)||[]).map(s=>s.toLowerCase()))];
+  $('#nwarn').className='warn'+(hits.length?' show':'');$('#nwarn').innerHTML=hits.length?`⚠ Label words found: <b>${hits.join(', ')}</b>. Describe what you saw and heard instead.`:''}
+[1,2,3,4,5,6].forEach(i=>$('#n'+i).addEventListener('input',nb));nb();
+// ---- AI prompt builder
+const TASKS=[['A social story to help a child manage anger','Act as an experienced school counsellor. Write a short social story ({L}) for a child in {A} about this situation: {S}. Use short sentences, a calm-down step the child can do, mention our calm corner, and end positively. No names.'],
+['Role-play scripts for teacher practice','Act as a teacher trainer. Write 3 short role-play scripts for teachers of {A} about this situation: {S}. Show the child\'s behaviour at the agitation, acceleration and recovery stages, with calm teacher responses using few words and two choices. Language: {L}.'],
+['A calm message to parents','Act as a class teacher in {A}. Draft a calm, respectful message to parents about this situation: {S}. State the facts, what we did, and a simple plan; invite them to a meeting. Under 100 words. Language: {L}. Use "your child", no names.'],
+['A behaviour support plan draft','Act as a school counsellor. Draft a one-page behaviour support plan for a child in {A}: {S}. Include likely triggers, prevention steps, de-escalation steps, how to reward progress, and a review date. Language: {L}.'],
+['Calm-down activities for my class','Suggest 6 two-minute calm-down activities for {A} that need no materials and can be done at the desk, related to this situation: {S}. Language: {L}. Explain each in two lines.'],
+['Reflection questions after an outburst','Write 6 gentle reflection questions for a student in {A} after an angry outburst. Situation: {S}. Supportive tone, no blame, one question about what helps them calm down. Language: {L}.'],
+['A class lesson on feelings','Plan a 20-minute class activity for {A} that teaches words for feelings and one calming strategy. Situation to keep in mind: {S}. Include a warm-up, the main activity and a 2-minute closing. Language: {L}.']];
+$('#a1').innerHTML=TASKS.map(([t],i)=>`<option value="${i}">${t}</option>`).join('');
+const NAMEISH=/\b(?:[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,})\b|\b(?:Aarav|Arjun|Riya|Priya|Rohan|Ananya|Aditya|Ishaan|Kabir|Meera|Sana|Dev|Rahul|Neha|Ayaan|Vihaan|Diya|Saanvi|Krishna|Mohammed|Fatima|Zoya)\b/;
+const SENS=/\b(\d{10}|\d{5}\s?\d{5}|adhd|autism|autistic|divorc\w*|depress\w*|abuse\w*|address|aadhaar|caste|religion|hiv)\b/i;
+function ab(){const t=TASKS[+$('#a1').value][1],S=$('#a4').value.trim()||'(describe the situation, no names)';
+  $('#aout').textContent=t.replace('{A}',$('#a2').value).replace('{L}',$('#a3').value).replace('{S}',S);
+  const w=[];if(NAMEISH.test(S))w.push('it looks like a <b>name</b>: use a code such as S14');if(SENS.test(S))w.push('it may include a <b>diagnosis, family detail, phone number or other sensitive data</b>: leave it out');
+  $('#awarn').className='warn'+(w.length?' show':'');$('#awarn').innerHTML=w.length?'⚠ Privacy check: '+w.join('; ')+'.':'';$('#aok').className='okm'+(w.length?'':' show')}
+['a1','a2','a3'].forEach(i=>$('#'+i).onchange=ab);$('#a4').addEventListener('input',ab);ab();
+// ---- parent templates
+const PT={'Incident today':['Dear Parent,\n\nI wanted to let you know about something that happened in class today. During [activity], [your child] became very upset and [what happened, in facts]. We made sure everyone was safe, and [your child] calmed down after [what helped].\n\nWe have talked about it together, and I would like to work with you on [one simple plan]. Could we meet on [day/time] or speak on the phone?\n\nThank you for your support.\n[Teacher name], Class [ ]','प्रिय अभिभावक,\n\nआज कक्षा में हुई एक बात के बारे में आपको बताना चाहती/चाहता हूँ। [गतिविधि] के दौरान [आपका बच्चा] बहुत परेशान हो गया और [क्या हुआ, केवल तथ्य]। हमने सभी की सुरक्षा सुनिश्चित की, और [क्या मदद मिली] के बाद [आपका बच्चा] शांत हो गया।\n\nहमने इस बारे में साथ बैठकर बात की है। मैं आपके साथ मिलकर [एक सरल योजना] पर काम करना चाहूँगी/चाहूँगा। क्या हम [दिन/समय] पर मिल सकते हैं या फ़ोन पर बात कर सकते हैं?\n\nसहयोग के लिए धन्यवाद।\n[शिक्षक का नाम], कक्षा [ ]'],
+'Progress (good news)':['Dear Parent,\n\nI wanted to share some good news. This week [your child] [specific positive behaviour, e.g. took a break in the calm corner instead of getting into a fight]. That takes real effort, and I am proud of the progress.\n\nPlease do praise [him/her] at home too. Small steps add up!\n\nWarm regards,\n[Teacher name], Class [ ]','प्रिय अभिभावक,\n\nएक अच्छी ख़बर साझा करना चाहती/चाहता हूँ। इस सप्ताह [आपके बच्चे ने] [सकारात्मक व्यवहार, जैसे झगड़ा करने के बजाय शांत कोने में जाकर ख़ुद को संभाला]। इसके लिए सच्ची कोशिश चाहिए, और मुझे इस प्रगति पर गर्व है।\n\nकृपया घर पर भी [उसकी] प्रशंसा करें। छोटे-छोटे क़दम मिलकर बड़ा बदलाव लाते हैं!\n\nशुभकामनाओं सहित,\n[शिक्षक का नाम], कक्षा [ ]'],
+'Request a meeting':['Dear Parent,\n\nI would like to meet you to talk about how we can best support [your child] at school. I have noticed [brief, factual observation] over the past [time]. I would value your ideas about what helps at home.\n\nCould we meet on [day/time]? Our school counsellor may also join us.\n\nThank you,\n[Teacher name], Class [ ]','प्रिय अभिभावक,\n\nमैं आपसे मिलकर इस बारे में बात करना चाहती/चाहता हूँ कि स्कूल में हम [आपके बच्चे] का सबसे अच्छा सहयोग कैसे कर सकते हैं। पिछले [समय] में मैंने [संक्षिप्त, तथ्यात्मक अवलोकन] देखा है। घर पर क्या मदद करता है, इस पर आपके सुझाव बहुत उपयोगी होंगे।\n\nक्या हम [दिन/समय] पर मिल सकते हैं? हमारे स्कूल काउंसलर भी शामिल हो सकते हैं।\n\nधन्यवाद,\n[शिक्षक का नाम], कक्षा [ ]']};
+let ptk='Incident today';$('#pseg').innerHTML=Object.keys(PT).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function rp(){document.querySelectorAll('#pseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===ptk));$('#pen').textContent=PT[ptk][0];$('#phi').textContent=PT[ptk][1]}
+$('#pseg').onclick=e=>{const b=e.target.closest('button');if(b){ptk=b.dataset.k;rp()}};rp();
+// ---- rule builder
+function rlb(){const d=$('#rin').value.trim().replace(/[.!]+$/,''),w=$('#rout2').value.trim().replace(/[.!]+$/,'');$('#rule').textContent=`In our class, we ${d||'…'}. When our feelings are big, we can ${w||'…'}.`}
+$('#rin').addEventListener('input',rlb);$('#rout2').addEventListener('input',rlb);rlb();
+// ---- quiz
+const QZ=[['A child is at the peak (hitting, throwing). Your first goal is…',['Teach the lesson about consequences','Safety: move others away and get a second adult','Make the child apologise'],1,'At the peak the thinking brain is offline. Safety first; teaching comes at recovery.'],
+['Which phrase is most likely to calm?',['"Calm down right now!"','"Why are you always like this?"','"I can see you\'re angry. You can sit here or by the window."'],2,'Name the feeling and offer two choices.'],
+['When should you ask the 5 restorative questions?',['Immediately, in front of the class','When everyone is calm, privately','Only if parents ask'],1,'Repair works once the thinking brain is back, and without an audience.'],
+['Which incident note is better?',['"He is aggressive as always."','"11:40, maths: tore the worksheet and pushed a desk when asked to start; calmed in 5 min."'],1,'Facts, not labels.'],
+['A parent says physical punishment is fine. Under RTE Section 17…',['It is allowed with written consent','It is prohibited, whatever parents say','It is allowed for senior students'],1,'Physical punishment and mental harassment are prohibited and punishable.'],
+['Which is safe to type into an AI tool?',['A child\'s full name and diagnosis','A code (S14) and only the details the task needs','A photo of the class register'],1,'Never share personal details with AI tools.']];
+let qa=store.get('qz',{});
+function rq(){$('#qz').innerHTML=QZ.map(([q,o,a,w],i)=>`<div class="qq">${i+1}. ${esc(q)}</div>${o.map((t,j)=>`<button class="opt ${qa[i]!==undefined?(j===a?'right':(qa[i]===j?'wrong':'')):''}" data-q="${i}" data-j="${j}">${esc(t)}</button>`).join('')}${qa[i]!==undefined?`<div class="fb show ${qa[i]===a?'say':'avoid'}">${esc(w)}</div>`:''}`).join('');
+  const n=Object.keys(qa).length,ok=Object.entries(qa).filter(([i,j])=>QZ[i][2]===j).length;$('#qzs').innerHTML=n?`${ok} / ${n} correct${n===QZ.length?' · <button class="btn small ghost" id="qzr">Try again</button>':''}`:'';
+  const r=document.getElementById('qzr');if(r)r.onclick=()=>{qa={};store.set('qz',qa);rq()}}
+$('#qz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q;if(qa[i]!==undefined)return;qa[i]=+b.dataset.j;store.set('qz',qa);rq()};rq();
+// ---- commitment
+$('#commit').value=store.get('commit','');$('#commit').addEventListener('input',e=>store.set('commit',e.target.value));
+</script></body></html>
