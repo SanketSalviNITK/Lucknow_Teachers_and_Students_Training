@@ -52,6 +52,21 @@
     </div>
   </div>
 
+  <h2>Teachers · Aggression Management in School</h2>
+  <div class="card deck">
+    <p class="muted" style="margin:0">Teacher Training Programme · St. Mary's School, Gomti Nagar · 90 minutes · 32 slides · role-plays, escalation curve, box breathing</p>
+    <div class="row">
+      <label>School <select id="cSchool"><option>St. Mary's School, Gomti Nagar</option><option value="">Other / type on the slide (press E)</option></select></label>
+      <label>Length <select id="cMode"><option value="90">90 minutes</option><option value="60">60 minutes (compact)</option></select></label>
+      <a class="btn" id="cGo" target="_blank" rel="noopener">Open session slides →</a>
+    </div>
+    <div class="dl">
+      <a class="btn ghost small" href="pptx/Aggression-Management-in-School-90min.pptx" download>PowerPoint · 90 min</a>
+      <a class="btn ghost small" href="handouts/calm-classroom-toolkit.pdf" download>Calm Classroom Toolkit (PDF, 2 pages)</a>
+      <a class="btn ghost small" href="calm.html">Calm Classroom page</a>
+    </div>
+  </div>
+
   <h2>Keys during the talk</h2>
   <div class="card keys">
     <div><kbd>→</kbd> / <kbd>Space</kbd> next and builds</div>
@@ -78,8 +93,8 @@
   const fill = (id, list) => { document.getElementById(id).innerHTML = list.map(s => `<option>${LTSUI.esc(s)}</option>`).join('') + '<option value="">Other / type on the slide (press E)</option>'; };
   fill('aSchool', S.filter(s => !/Greenland/.test(s))); fill('bSchool', S.filter(s => /Greenberry|Greenland/.test(s)));
   const link = (deck, s, m, a) => { const u = new URL(deck, location.href); if (document.getElementById(s).value) u.searchParams.set('school', document.getElementById(s).value); u.searchParams.set('mode', document.getElementById(m).value); document.getElementById(a).href = u.toString(); };
-  const upd = () => { link('decks/talkA_students.html', 'aSchool', 'aMode', 'aGo'); link('decks/talkB_teachers.html', 'bSchool', 'bMode', 'bGo'); };
-  ['aSchool', 'aMode', 'bSchool', 'bMode'].forEach(id => document.getElementById(id).onchange = upd); upd();
+  const upd = () => { link('decks/talkA_students.html', 'aSchool', 'aMode', 'aGo'); link('decks/talkB_teachers.html', 'bSchool', 'bMode', 'bGo'); link('decks/talkC_aggression.html', 'cSchool', 'cMode', 'cGo'); };
+  ['aSchool', 'aMode', 'bSchool', 'bMode', 'cSchool', 'cMode'].forEach(id => document.getElementById(id).onchange = upd); upd();
 })();
 </script>
 </body>

@@ -163,3 +163,27 @@ body.hidehud #hud, body.hidehud #sec { display: none; }
 .path .st i { font-style: normal; display: block; color: var(--m); font-size: 30px; font-weight: 800; margin: 4px 0 8px; }
 .path .st:not(:last-child)::after { content: "➜"; position: absolute; right: -24px; top: 40%; color: var(--r); font-size: 28px; }
 .g3 .fl .fi { min-height: 230px; } .fl .bkf span { font-size: 24px !important; }
+/* ---- Talk C kit ---- */
+.ice { position: relative; height: 470px; margin-top: 6px; border-radius: 18px; overflow: hidden; background: #1d5e8c; }
+.ice .sky { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: #eaf4fb; }
+.ice .tip { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); width: 560px; background: #fff; border: 3px solid #c8102e; border-radius: 16px; padding: 12px 18px; text-align: center; font-size: 25px; }
+.ice .tip b { color: #c8102e; display: block; font-size: 28px; }
+.ice .wl { position: absolute; left: 24px; top: 30%; margin-top: -30px; color: #1d5e8c; font-weight: 800; font-size: 20px; }
+.ice .under { position: absolute; left: 30px; right: 30px; top: 34%; bottom: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-content: start; }
+.ice .under div { background: rgba(255,255,255,.14); color: #fff; border: 2px solid rgba(255,255,255,.35); border-radius: 14px; padding: 12px 14px; font-size: 22px; line-height: 1.2; }
+.ice .under div b { display: block; color: #f2b705; font-size: 24px; }
+.curve { position: relative; height: 440px; }
+.curve svg { position: absolute; left: 0; top: 0; }
+.curve path.c { fill: none; stroke: #c8102e; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1700; stroke-dashoffset: 1700; transition: stroke-dashoffset 3s ease; }
+.curve.go path.c { stroke-dashoffset: 0; }
+.curve .st { position: absolute; width: 150px; text-align: center; font-size: 19px; line-height: 1.2; }
+.curve .st b { display: block; color: #7a1f2b; font-size: 21px; }
+.curve .st span { display: block; background: #f6eeef; border-radius: 10px; padding: 6px 6px; margin-top: 4px; }
+.breathe { width: 260px; height: 260px; margin: 10px auto; position: relative; }
+.breathe .sq { position: absolute; inset: 0; border: 6px solid #7a1f2b; border-radius: 18px; }
+.breathe .dot { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: #c8102e; left: 0; top: 100%; animation: box 16s linear infinite; }
+.breathe .lbl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; color: #7a1f2b; }
+@keyframes box { 0% { left: 0; top: 100%; } 25% { left: 0; top: 0; } 50% { left: 100%; top: 0; } 75% { left: 100%; top: 100%; } 100% { left: 0; top: 100%; } }
+.tiers { display: grid; gap: 10px; justify-items: center; margin-top: 10px; }
+.tiers div { border-radius: 14px; color: #fff; padding: 14px 20px; font-size: 25px; text-align: center; }
+.tiers b { display: block; font-size: 28px; }

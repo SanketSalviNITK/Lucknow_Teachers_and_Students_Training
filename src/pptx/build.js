@@ -44,7 +44,7 @@ D.slides.forEach((S, si) => {
       sl.addShape(pres.shapes.RECTANGLE, { x, y, w, h, rotate: 45, fill: { color: 'C8102E' }, line: { type: 'none' }, rectRadius: 0, objectName: name });
     } else if (it.t === 'img') {
       if (!it.src || !it.src.startsWith('data:')) continue;
-      sl.addImage({ data: it.src.replace(/^data:/, ''), x, y, w, h, transparency: Math.round((1 - op) * 100), altText: it.logo ? 'MIT World Peace University logo' : 'QR code', objectName: name });
+      sl.addImage({ data: it.src.replace(/^data:/, ''), x, y, w, h, transparency: Math.round((1 - op) * 100), altText: it.logo ? 'MIT World Peace University logo' : (it.alt === 'drawing' ? 'Escalation curve' : 'QR code'), objectName: name });
     } else if (it.t === 'text') {
       const runs = it.runs.map((r, k) => {
         let t = it.upper ? r.text.toUpperCase() : r.text;

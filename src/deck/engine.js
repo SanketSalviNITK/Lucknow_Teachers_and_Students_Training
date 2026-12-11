@@ -8,6 +8,7 @@
     fill: b => { const f = b.querySelector('.fillb'); if (f) f.style.width = f.dataset.w + '%'; },
     winA: (b, el) => { const p = el.querySelectorAll('.pbox')[0]; p && p.classList.add('win'); },
     winB: (b, el) => { const p = el.querySelectorAll('.pbox')[1]; p && p.classList.add('win'); },
+    draw: (b, el) => { const c = el.querySelector('.curve'); if (c) c.classList.add('go'); },
     line: (b, el) => { const i = el.querySelector('.line i'); if (i) i.style.width = '100%'; },
     type: b => { const t = b.dataset.text || '', sp = +(b.dataset.speed || 9); clearInterval(b._t); let k = 0; b.innerHTML = '<span class="cur"></span>';
       b._t = setInterval(() => { k = Math.min(t.length, k + sp); b.innerHTML = esc(t.slice(0, k)) + (k < t.length ? '<span class="cur"></span>' : ''); b.scrollTop = b.scrollHeight; if (k >= t.length) clearInterval(b._t); }, 30); },
@@ -41,7 +42,7 @@
     els.forEach(e => e.classList.remove('on', 'back')); document.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
     cur = i; step = 0; const el = els[i];
     builds(el).forEach(b => b.classList.remove('in'));
-    el.classList.remove('rev'); el.querySelectorAll('.rev,.win').forEach(r => r.classList.remove('rev', 'win')); el.querySelectorAll('.fillb, .line i').forEach(f => f.style.width = 0); el.querySelectorAll('.tw').forEach(t => { clearInterval(t._t); t.innerHTML = ''; });
+    el.classList.remove('rev'); el.querySelectorAll('.rev,.win').forEach(r => r.classList.remove('rev', 'win')); el.querySelectorAll('.fillb, .line i').forEach(f => f.style.width = 0); el.querySelectorAll('.curve').forEach(c => c.classList.remove('go')); el.querySelectorAll('.tw').forEach(t => { clearInterval(t._t); t.innerHTML = ''; });
     el.classList.add('on'); if (dir < 0) el.classList.add('back');
     const s = DECK.slides[i];
     if (s.onShow) s.onShow(el, api);

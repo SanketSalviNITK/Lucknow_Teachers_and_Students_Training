@@ -113,6 +113,13 @@ async def main(src, dst):
             idx = await pg.evaluate("+document.querySelector('.slide.on').dataset.i")
             assert idx == i, (idx, i)
             d = await pg.evaluate(JS, i)
+            # drawn SVG graphics (e.g. the escalation curve) -> transparent PNG images at the same place
+            import base64
+            for sv in await pg.query_selector_all('.slide.on svg'):
+                if not await sv.is_visible(): continue
+                png = await sv.screenshot(omit_background=True)
+                box = await pg.evaluate('''(e) => { const st = document.getElementById('stage').getBoundingClientRect(), r = e.getBoundingClientRect(), k = 1280 / st.width; return { x: (r.left - st.left) * k, y: (r.top - st.top) * k, w: r.width * k, h: r.height * k }; }''', sv)
+                d['items'].insert(0 if False else len(d['items']), {'t': 'img', 'src': 'data:image/png;base64,' + base64.b64encode(png).decode(), **box, 'op': 1, 'alt': 'drawing'})
             d.update(meta[i]); slides.append(d)
         json.dump({'slides': slides, 'sections': secs}, open(dst, 'w'))
         print(dst, len(slides), 'slides')

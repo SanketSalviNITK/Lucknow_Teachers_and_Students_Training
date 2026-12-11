@@ -165,7 +165,7 @@ print("handouts + data ok")
 # ---------- 4. single-file offline decks ----------
 def build_deck(slides_js, out, title, mode_key, teams=("House 1", "House 2", "House 3", "House 4"), school="Your School Name"):
     d = P("src/deck")
-    assets = {"qrStudents": b64("assets/img/qr-students.png"), "qrTeachers": b64("assets/img/qr-teachers.png"), "qrSite": b64("assets/img/qr-site.png"), "qrQuizTeachers": b64("assets/img/qr-quiz-teachers.png"), "qrQuizStudents": b64("assets/img/qr-quiz-students.png")}
+    assets = {"qrStudents": b64("assets/img/qr-students.png"), "qrTeachers": b64("assets/img/qr-teachers.png"), "qrSite": b64("assets/img/qr-site.png"), "qrQuizTeachers": b64("assets/img/qr-quiz-teachers.png"), "qrQuizStudents": b64("assets/img/qr-quiz-students.png"), "qrCalm": b64("assets/img/qr-calm.png")}
     pre = "window.ASSETS = " + json.dumps(assets) + ";\nwindow.LTS = " + json.dumps(data, ensure_ascii=False) + ";\n"
     t = open(os.path.join(d, "template.html")).read()
     rep = {"%%TITLE%%": title, "%%SCHOOL%%": school, "%%TEAMS%%": json.dumps(list(teams)), "%%LOGO%%": b64("assets/img/mitwpu-logo.png"),
@@ -179,3 +179,5 @@ def build_deck(slides_js, out, title, mode_key, teams=("House 1", "House 2", "Ho
 build_deck("talkA.js", "talkA_students.html", "AI-Integrated Emerging Careers & Future Jobs", "60/90-min path")
 if os.path.exists(P("src/deck/talkB.js")):
     build_deck("talkB.js", "talkB_teachers.html", "Empowering Teachers with AI Tools", "compact 60 / full 90-min path", teams=("Maths & Science", "Languages", "Social Science", "Primary & Others"))
+build_deck("talkC.js", "talkC_aggression.html", "Aggression Management in School", "compact 60 / full 90-min path",
+           teams=("Pre-primary", "Primary", "Middle", "Senior"), school="St. Mary's School, Gomti Nagar")
