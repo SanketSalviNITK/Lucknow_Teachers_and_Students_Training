@@ -274,6 +274,11 @@ Calm hands keep everyone safe. 🙂
       { id: 'close', name: '7 · Law, self-care & close', t90: 12, t60: 8 },
     ],
     slides: [
+      { sec: 'open', title: 'Opening video (62 s)', nologo: true, cls: 'vid', time: '1 min', html: `
+        <video id="opener" src="talkC_opener.mp4" preload="auto" playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain"></video>
+        <div id="opHint" style="position:absolute;left:0;right:0;bottom:60px;text-align:center;color:#fff;font-size:26px;opacity:.85">Press <b>P</b> or click to play the opening video · → to skip</div>`,
+        onShow: el => { const v = el.querySelector('video'), h = el.querySelector('#opHint'); v.currentTime = 0; v.onplay = () => h.style.display = 'none'; v.onpause = () => h.style.display = ''; v.onerror = () => { h.innerHTML = 'Video file <b>talkC_opener.mp4</b> not found next to this deck. Press → to continue.'; }; v.onclick = () => v.paused ? v.play() : v.pause(); v.play().catch(() => {}); },
+        notes: 'Volume UP. The video plays when the slide opens (or press P / click it).\nIt ends on "Let\'s begin": press → for the title slide.\nAfter it, ask: "Which of those moments have you seen this term?" (hands up, no names).\nKeep talkC_opener.mp4 in the same folder if you run the deck offline.' },
       // ---------- 1. OPEN ----------
       { sec: 'open', title: 'Title', cls: 'dark', time: '1 min', html: `
         <div class="kick" style="margin-top:40px">Teacher Training Programme · Lucknow · December 2026</div>
