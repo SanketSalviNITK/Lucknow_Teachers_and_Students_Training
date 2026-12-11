@@ -6,6 +6,7 @@
   const act = (n, min, how) => `<div class="kick" style="color:#c8102e">🎯 Activity ${n} · ${min} · ${how}</div>`;
   const spot = items => `<div class="grid g4" style="gap:14px">${items.map(([d, a], i) => `<div class="card spot" data-a="${a}" style="cursor:pointer;font-size:22px;min-height:150px"><b class="t" style="font-size:20px">Moment ${i + 1}</b>${d}<div class="ans" style="margin-top:8px;font-weight:800;color:#c8102e;visibility:hidden">→ ${a}</div></div>`).join('')}</div>`;
   const spotShow = el => el.querySelectorAll('.spot').forEach(c => c.onclick = () => { const a = c.querySelector('.ans'); a.style.visibility = a.style.visibility === 'visible' ? 'hidden' : 'visible'; });
+  const ptsS = items => `<ul class="pts">${items.map(x => `<li class="b" style="font-size:23px;margin:5px 0;line-height:1.3">${x}</li>`).join('')}</ul>`;
   const chk = items => items.map(t => `<div class="chk b"><span class="bx"></span><span>${t}</span></div>`).join('');
   const STORY = `MY CALM BODY · a social story (age 5–6)
 
@@ -29,12 +30,12 @@ Calm hands keep everyone safe. 🙂
     id: 'talkC', shortLabel: 'Compact 60-min path (M)', longLabel: 'Full 90-min session (M)',
     sections: [
       { id: 'open', name: '1 · Welcome & energiser', t90: 8, t60: 5 },
-      { id: 'why', name: '2 · Understanding aggression', t90: 14, t60: 9 },
-      { id: 'prev', name: '3 · Prevent: the calm classroom', t90: 11, t60: 6 },
-      { id: 'calm', name: '4 · De-escalate in the moment', t90: 26, t60: 18 },
-      { id: 'after', name: '5 · After the storm', t90: 11, t60: 8 },
-      { id: 'ai', name: '6 · AI lab', t90: 10, t60: 7 },
-      { id: 'close', name: '7 · Law, self-care & close', t90: 10, t60: 7 },
+      { id: 'why', name: '2 · Understanding aggression', t90: 15, t60: 10 },
+      { id: 'prev', name: '3 · Prevent: the calm classroom', t90: 15, t60: 8 },
+      { id: 'calm', name: '4 · De-escalate in the moment', t90: 23, t60: 16 },
+      { id: 'after', name: '5 · After the storm', t90: 12, t60: 7 },
+      { id: 'ai', name: '6 · AI lab', t90: 9, t60: 7 },
+      { id: 'close', name: '7 · Law, self-care & close', t90: 8, t60: 7 },
     ],
     slides: [
       { sec: 'open', title: 'Opening video (62 s)', nologo: true, cls: 'vid', time: '1 min', html: `
@@ -53,7 +54,7 @@ Calm hands keep everyone safe. 🙂
         ${head('Before we start', 'How today works')}
         ${cards([
           { ic: '🧸', t: '4 teams by level', d: 'Pre-primary · Primary · Middle · Senior' },
-          { ic: '🎯', t: '14 activities, team points', d: 'Short, hands-on, scored live on the board' },
+          { ic: '🎯', t: '15 activities, team points', d: 'Short, hands-on, scored live on the board' },
           { ic: '📄', t: 'One sheet', d: 'Activities on the front, your toolkit on the back' },
           { ic: '🤝', t: 'Safe space', d: 'Share situations without names of children' },
         ], 4)}
@@ -121,6 +122,14 @@ Calm hands keep everyone safe. 🙂
           { s: 'Physical punishment is fine if the parents agree.', fact: false, why: 'It is prohibited by Section 17 of the RTE Act, whatever parents say.' },
         ])}`,
         notes: 'Teams vote with thumbs up (fact) or down (myth). Reveal one at a time; a point per correct team.\nOn the last one, be clear and kind: many of us grew up with it, but it is now against the law and does not teach the skill we want.' },
+      { sec: 'why', title: 'Research: does punishment work?', time: '2.5 min', src: 'Sources: Gershoff E.T. & Grogan-Kaylor A. (2016), Spanking and child outcomes: Old controversies and new meta-analyses, Journal of Family Psychology 30(4), 453–469; NCPCR (2012), Eliminating Corporal Punishment in Schools (survey of 2009–10).', html: `
+        ${head('📚 Research report', 'Does punishment work? 50 years of research')}
+        <div class="grid g2" style="margin-top:10px">
+          <div class="card b" style="font-size:21px"><b class="t">🌍 Meta-analysis · 75 studies · 160,927 children</b><div class="big counter" data-count="13" data-post=" of 17" style="font-size:64px;color:#b3261e">0</div>outcomes were significantly <b>worse</b> for children who were spanked: more aggression, antisocial behaviour and mental-health problems, lower self-esteem. <b>No</b> outcome improved.<div class="small muted">Gershoff & Grogan-Kaylor, 2016</div></div>
+          <div class="card b" style="font-size:21px"><b class="t">🇮🇳 NCPCR survey · 6,632 children · 7 states</b><div class="big" style="font-size:64px;color:#b3261e">99.86%</div>reported some form of punishment at school: <b>75%</b> hit with a cane, <b>69%</b> slapped, <b>81%</b> told they were "not capable of learning".<div class="small muted">NCPCR, survey of 2009–10</div></div>
+        </div>
+        <p class="b" style="margin-top:10px;font-size:24px">Punishment stops behaviour for a moment and teaches that <b>power wins</b>. The law now forbids it (RTE Sec. 17).</p>`,
+        notes: 'Keep it factual, not accusatory: most of us grew up with this. Ask: "When you were punished as a child, what did you learn?" (usually: to hide, to fear, not to repeat in front of that teacher).\nThe NCPCR survey found punishment in government, central and private schools alike, and even among 3–5 year olds.\nIf asked: the meta-analysis was on parental spanking (open-handed hit); school physical punishment shows the same pattern in other studies.' },
       { sec: 'why', opt: true, title: 'Stress behind behaviour', time: '3 min', src: 'Source: NCERT Manodarpan, Mental Health and Well-being of School Students: A Survey (2022), Classes 6–12.', html: `
         ${head('90-min only · what students told NCERT', 'The stress under the surface')}
         <div class="grid g3" style="margin-top:18px;text-align:center">
@@ -134,7 +143,7 @@ Calm hands keep everyone safe. 🙂
       { sec: 'prev', title: 'Section: Prevent', cls: 'dark', time: '0.5 min', html: `
         <div class="kick" style="margin-top:150px">Part 3</div><h1 style="font-size:80px">The calm classroom</h1><p class="muted">Most aggression is prevented long before it starts</p>`,
         notes: '"80% of this work happens when nothing is going wrong."' },
-      { sec: 'prev', title: 'Three tiers of support', time: '1.5 min', html: `
+      { sec: 'prev', title: 'Three tiers of support', time: '1.5 min', src: 'Model: School-wide Positive Behavioral Interventions and Supports (PBIS); randomised trial in 37 Maryland primary schools: Bradshaw, Mitchell & Leaf (2010); Bradshaw, Waasdorp & Leaf (2012), Pediatrics.', html: `
         ${head('Support at three levels', 'Every child, some children, a few children')}
         <div class="tiers">
           <div class="b" style="background:#c8102e;width:420px"><b>A few</b>Individual plan with counsellor and parents</div>
@@ -152,6 +161,32 @@ Calm hands keep everyone safe. 🙂
           { ic: '💬', t: 'Name feelings', d: '"You look frustrated." Teach words for feelings' },
         ], 5)}`,
         notes: 'Ask each team which habit fits their level best. The 2×10 idea is a widely used relationship strategy: brief, regular, non-academic conversations with one child.\nFor seniors, "calm corner" becomes "step outside for 2 minutes with permission".' },
+      { sec: 'prev', title: 'Research: small habits, big effects', time: '2.5 min', src: 'Sources: Cook C.R. et al. (2018), Positive Greetings at the Door, Journal of Positive Behavior Interventions 20(3), 149–159 (randomised trial, 10 classrooms, 203 students); Durlak J.A. et al. (2011), Child Development 82(1), 405–432.', html: `
+        ${head('📚 Research report', 'Small habits, big effects')}
+        <div class="grid g2" style="margin-top:10px">
+          <div class="card b" style="font-size:20px"><b class="t">🚪 Greeting at the door · randomised trial</b>Teachers greeted each student by name with a word of encouragement.<div style="display:flex;gap:26px;margin-top:8px"><div><div class="big counter" data-count="20" data-pre="+" data-post="%" style="font-size:60px;color:#1f7a4a">0</div><span class="small">time on task<br>(≈ 12 extra minutes per hour)</span></div><div><div class="big counter" data-count="12" data-pre="−" data-post="%" style="font-size:60px;color:#1f7a4a">0</div><span class="small">disruptive behaviour</span></div></div><div class="small muted">Cook et al., 2018 · 10 classrooms, 203 students</div></div>
+          <div class="card b" style="font-size:20px"><b class="t">💛 Social-emotional learning · 213 programmes</b>270,034 students (KG–Class 12) taught feelings, self-control and getting along:<div class="big counter" data-count="11" data-pre="+" style="font-size:60px;color:#1f7a4a;margin-top:8px">0</div><span class="small">percentile points in <b>academic achievement</b>, plus fewer conduct problems and less emotional distress</span><div class="small muted">Durlak et al., 2011 · meta-analysis</div></div>
+        </div>
+        <p class="b" style="margin-top:8px;font-size:24px"><b>Time spent on relationships comes back as learning time.</b></p>`,
+        notes: 'The greeting study (Cook et al., 2018) randomly assigned teachers; greeting at the door cost nothing and took seconds per student.\nDurlak et al. (2011) is the largest review of school social-emotional learning programmes.\nAsk: "Who already greets at the door? What do you notice?"' },
+      { sec: 'prev', title: 'Standard methods used worldwide', time: '2 min', html: `
+        ${head('📐 Standard methods', 'Six evidence-based approaches: today\'s tools come from these')}
+        <div class="grid g3" style="gap:12px">
+          ${[['🏫', 'PBIS / MTSS', 'School-wide: teach and reward expected behaviour; 3 tiers of support (every child, some, a few).', 'USA · thousands of schools; Maryland trial'],
+             ['🎲', 'Good Behavior Game', 'Classroom teams earn rewards for following a few clear rules together.', 'Barrish et al., 1969 · Baltimore trials'],
+             ['📈', 'Acting-out cycle', 'The 7-phase escalation curve: a different response for each phase.', 'Colvin & Scott, 2014'],
+             ['🧩', 'Collaborative & Proactive Solutions', '"Kids do well if they can": find the lagging skill and the unsolved problem, then solve it with the child.', 'Ross Greene · The Explosive Child'],
+             ['🤝', 'Restorative practices', 'Circles and repair conversations instead of only punishment.', 'RAND trial, Pittsburgh, 2015–17'],
+             ['🛡️', 'Whole-school anti-bullying', 'KiVa, Olweus: train bystanders, supervise hotspots, clear consequences.', 'Finland · Norway · 100+ evaluations']].map(([i, t, d, r]) => `<div class="card b" style="font-size:20px;padding:12px 14px"><b class="t" style="font-size:22px">${i} ${t}</b>${d}<div class="small muted" style="margin-top:4px">${r}</div></div>`).join('')}
+        </div>`,
+        notes: 'Map to today: the 3 tiers slide = PBIS; the team points game = a mini Good Behavior Game; the escalation curve = Colvin\'s acting-out cycle; "behaviour is communication" and the iceberg = CPS; the 5 questions = restorative practice; the Anti-Bullying Committee = whole-school anti-bullying.\nNone of these is magic: all of them work only when the whole staff applies them consistently.' },
+      { sec: 'prev', title: 'Case study: the Good Behavior Game', time: '2.5 min', src: 'Sources: Kellam S.G. et al. (2008), Drug and Alcohol Dependence 95S, S5–S28; Petras H. et al. (2008), Drug and Alcohol Dependence 95S, S45–S59; Wilcox H.C. et al. (2008), on suicide attempts; NIDA Notes (2010).', html: `
+        ${head('🔎 Case study · Baltimore, USA', 'A classroom game, followed for 20 years')}
+        <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:22px">
+          <div>${ptsS(['<b>1985:</b> 19 Baltimore schools; first-grade classes randomly chosen to play the Good Behavior Game for 2 years', '<b>How:</b> the class is split into teams; each team that keeps a few clear rules (raise your hand, stay in your seat, be kind) earns a small reward', '<b>By young adulthood</b>, the most aggressive, disruptive boys who played it had fewer drug and alcohol disorders, less antisocial personality disorder and fewer suicide attempts'])}</div>
+          <div class="card b" style="background:#e3f3ea;font-size:20px"><b class="t" style="color:#1f7a4a">Try it in your class</b>1. 3–4 teams, 3 simple rules on the board<br>2. Play for 10 minutes at first, then longer<br>3. A team loses a point only for a rule broken; all teams that stay above the line win<br>4. Reward: a sticker, first in line, 2 minutes of free time<br><span class="small muted">You have been playing it today: the team scoreboard!</span></div>
+        </div>`,
+        notes: 'This is one of the best-studied classroom methods in the world. The striking finding: a simple first-grade game changed outcomes 15–20 years later, especially for the most aggressive boys.\nThe "win" is shared: every team that keeps the rules wins, so it builds peer support for calm behaviour rather than competition.\nPre-primary and primary teachers can start on Monday.' },
       { sec: 'prev', opt: true, title: 'Feeling words by age', time: '3 min', html: `
         ${head('90-min only · teach the words', 'Feeling words by age')}
         ${cards([
@@ -178,7 +213,7 @@ Calm hands keep everyone safe. 🙂
       { sec: 'calm', title: 'Section: De-escalate', cls: 'dark', time: '0.5 min', html: `
         <div class="kick" style="margin-top:150px">Part 4</div><h1 style="font-size:80px">In the moment</h1><p class="muted">Your calm is contagious. So is your panic.</p>`,
         notes: '"Now the hard part: the moment it happens."' },
-      { sec: 'calm', title: 'The escalation curve', time: '3 min', html: `
+      { sec: 'calm', title: 'The escalation curve', time: '3 min', src: 'Model: the acting-out cycle, Colvin G. & Scott T.M. (2014), Managing the Cycle of Acting-Out Behavior in the Classroom, 2nd ed., Corwin.', html: `
         ${head('Know the stage, choose the move', 'The escalation curve')}
         <div class="curve b" data-onin="draw" style="height:190px"><svg width="1140" height="190" viewBox="0 0 1140 190"><path class="c" d="M 20 170 C 150 170, 220 160, 300 130 S 450 40, 560 18 S 700 60, 780 120 S 980 172, 1120 170"/></svg></div>
         <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:10px;margin-top:4px">
@@ -253,6 +288,22 @@ Calm hands keep everyone safe. 🙂
         ${act(11, '2 min', 'team vote')}<h2>Which incident note would help most?</h2>
         ${which('Rohan is very aggressive and rude as always. He hit Aman again today. He never listens.', '11:40, maths. When asked to start the worksheet, Rohan said "I can\'t do this", tore the sheet and pushed Aman\'s desk. I moved Aman, gave Rohan two choices; he sat by the window and calmed in 5 minutes. Spoke to him at lunch. Parents informed.', 'B', 'B records <b>facts</b>: time, trigger, behaviour, what you did and what worked. A records <b>labels</b> that follow a child for years.', 'Note')}`,
         notes: 'Teams vote. Ask: "What is the likely trigger in note B?" (a task he finds too hard). The names are invented.' },
+      { sec: 'after', title: 'Case study: restorative practices', time: '2 min', src: 'Source: Augustine C.H. et al. (2018), Can Restorative Practices Improve School Climate and Curb Suspensions? RAND Corporation, RR-2840 (randomised trial, 44 schools, Pittsburgh Public Schools, 2015–17).', html: `
+        ${head('🔎 Case study · Pittsburgh, USA', 'Restorative practices: an honest scorecard')}
+        <p class="b" style="font-size:24px;margin:4px 0 10px">44 schools randomly split: 22 trained in restorative practices, 22 as usual. RAND studied them for two years.</p>
+        <div class="grid g2">
+          <div class="card b" style="background:#e3f3ea"><b class="t" style="color:#1f7a4a">✓ What improved</b>Fewer suspensions, especially in primary classes<br>Smaller gaps between student groups<br>Teachers reported a better school climate</div>
+          <div class="card b" style="background:#fbe5e5"><b class="t" style="color:#b3261e">✗ What did not</b>No drop in middle-school suspensions<br>No drop for violent incidents<br>No gain in academic results</div>
+        </div>
+        <p class="b" style="margin-top:10px;font-size:24px"><b>Lesson:</b> repair helps, but it is one tool, not a magic fix. It works best with training and consistency.</p>`,
+        notes: 'This is why we look at research honestly: evidence tells us what to expect. Restorative questions are excellent for primary classes and for relationships; serious or violent incidents still need clear consequences, the Principal and, where needed, the counsellor.' },
+      { sec: 'after', opt: true, title: 'Case study: KiVa anti-bullying', time: '2 min', src: 'Sources: Gaffney H., Ttofi M.M. & Farrington D.P. (2019), Aggression and Violent Behavior 45, 111–133; Kärnä A. et al. (2011), KiVa trial, Child Development; Bowes L. et al. (2024), KiVa UK cluster-randomised trial, 118 schools, Cambridge University Press.', html: `
+        ${head('🔎 Case study · Finland → 25+ countries', 'Bullying: the bystanders hold the key')}
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
+          <div>${ptsS(['<b>KiVa</b> (Finland, from 2007): lessons for the whole class, role-plays for <b>bystanders</b>, and a team that handles each case', 'Randomised trials found less bullying and victimisation; a 2024 UK trial in 118 schools (11,000+ children) found lower victimisation', 'Bullies lose their <b>audience</b>, so bullying loses its reward'])}</div>
+          <div class="card b" style="text-align:center"><b class="t">100 evaluations worldwide</b><div class="big counter" data-count="20" data-pre="−" data-post="%" style="font-size:64px;color:#1f7a4a">0</div>bullying<div class="big counter" data-count="16" data-pre="−" data-post="%" style="font-size:64px;color:#1f7a4a">0</div>being bullied<div class="small muted">Gaffney, Ttofi & Farrington, 2019 (about 19–20% and 15–16%)</div></div>
+        </div>`,
+        notes: 'Link to CBSE Circular Acad-17/2015: every school\'s Anti-Bullying Committee is the "team that handles each case".\nPractical step for Monday: teach the class what a good bystander does: do not laugh, stand with the target, tell an adult.' },
       { sec: 'after', title: 'Record, inform, refer', time: '2 min', html: `
         ${head('Follow-up', 'Record · inform · refer')}
         <div class="grid g3">
@@ -295,6 +346,29 @@ Calm hands keep everyone safe. 🙂
         notes: 'Under India\'s data protection law, children\'s data needs special care. Keep it simple: if you would not put it on a notice board, do not paste it into AI.' },
 
       // ---------- 7. CLOSE ----------
+      { sec: 'close', opt: true, title: 'Case study: Delhi Happiness Curriculum', time: '1.5 min', src: 'Sources: Brookings Institution, The happy classroom: insights from our study of schools in Delhi, India; Care E. et al. (2020), Development of student and teacher measures of Happiness Curriculum factors, Brookings; Directorate of Education, Govt. of NCT of Delhi.', html: `
+        ${head('🔎 Case study · India', 'Delhi\'s Happiness Curriculum: social-emotional learning at scale')}
+        ${cards([
+          { ic: '🏫', t: 'Since July 2018', d: 'In 1,000+ Delhi government schools, nursery to Class 8: one period every day' },
+          { ic: '🧘', t: 'What happens', d: 'Mindful breathing, stories, activities, reflection and expressing feelings' },
+          { ic: '🔬', t: 'Studied by Brookings', d: 'Researchers built student and teacher surveys to measure its effects' },
+        ], 3)}
+        <p class="b" style="margin-top:18px"><b>What St. Mary\'s can borrow:</b> 5 minutes at the start of the day for a breathing exercise and a feelings check-in, in every class.</p>`,
+        notes: 'An Indian example at very large scale: calm and feelings taught as a daily routine, not only when there is a problem.\nThe NEP 2020 also emphasises social-emotional learning and well-being.' },
+      { sec: 'close', title: 'Which method will we try?', time: '1.5 min', html: `
+        ${act(14, '1.5 min', 'whole room vote')}<h2>One school-wide step for St. Mary\'s</h2>
+        <div class="poll" id="vote"></div>
+        <p class="b small muted">A method the whole staff applies <b>consistently</b> beats five methods applied by a few.</p>`,
+        onShow: el => {
+          const rows = [['🚪 Greeting at the door, every class'], ['🎲 Good Behavior Game in primary'], ['📈 One shared de-escalation plan (the curve)'], ['🤝 Restorative questions after every incident'], ['🧘 A daily 5-minute calm start']];
+          const box = el.querySelector('#vote'); const v = rows.map(() => 0);
+          const draw = () => { const m = Math.max(5, ...v); box.querySelectorAll('.row').forEach((r, i) => { r.querySelector('.fillb').style.width = (v[i] / m * 100) + '%'; r.querySelector('.n').textContent = v[i]; }); };
+          box.innerHTML = rows.map(([l], i) => `<div class="row" data-i="${i}"><b>${l}</b><div class="track"><div class="fillb"></div></div><span class="n">0</span></div>`).join('');
+          box.onclick = e => { const r = e.target.closest('.row'); if (r) { v[r.dataset.i]++; draw(); } };
+          box.oncontextmenu = e => { const r = e.target.closest('.row'); if (r) { e.preventDefault(); v[r.dataset.i] = Math.max(0, v[r.dataset.i] - 1); draw(); } };
+          draw();
+        },
+        notes: 'Hands up, one vote each; click a bar once per hand. Offer the result to the Principal as the staff\'s own recommendation.' },
       { sec: 'close', title: 'What the law and CBSE say', time: '2 min', src: 'Sources: RTE Act 2009, Sec. 17; MoE (MHRD) Advisory on Eliminating Corporal Punishment (2014); CBSE Circular Acad-17/2015; NCPCR Preventing Bullying and Cyberbullying Guidelines (2024); Tele-MANAS (MoHFW).', html: `
         ${head('The framework', 'What the law and CBSE say')}
         ${cards([
@@ -319,12 +393,30 @@ Calm hands keep everyone safe. 🙂
           <div class="st b"><b>WEEK 4</b><i>Repair</i>Use the 5 restorative questions</div>
         </div>
         <p class="b" style="margin-top:26px">Write it in box 6 of your sheet, then <b>tell a buddy</b> from another level. Your buddy checks on you in 2 weeks.</p>`,
-        notes: 'Activity 14: 1 minute to write, 1 minute to tell a buddy from a different level team. Ask 2–3 teachers to share. Then announce the winning team on the scoreboard and collect the attendance sheet.' },
+        notes: 'Activity 15: 1 minute to write, 1 minute to tell a buddy from a different level team. Ask 2–3 teachers to share. Then announce the winning team on the scoreboard and collect the attendance sheet.' },
       { sec: 'close', title: 'Questions', cls: 'dark', time: '3 min', html: `
         <div class="kick" style="margin-top:120px">Your turn</div><h1 style="font-size:84px">Questions?</h1>
         <p class="muted" style="font-size:34px">Situations, children, parents… or yourself.</p>
         <p style="font-size:30px;margin-top:30px">Then a <b>one-word check-out</b>: how do you feel now?</p>`,
         notes: 'Common questions: "What if parents encourage hitting back?" → explain the school rule and offer the calm alternatives; involve the counsellor. "What if the same child does it every day?" → tier 3: individual plan with counsellor and parents. "What about my own anger?" → box breathing, step away, ask a colleague to take over for 2 minutes.' },
+      { sec: 'close', opt: true, title: 'References', time: '0 min', html: `
+        ${head('📚 For further reading', 'References')}
+        <ol style="font-size:17px;line-height:1.35;margin:0;padding-left:26px;columns:2;column-gap:40px">
+          <li>Augustine C.H. et al. (2018). <i>Can Restorative Practices Improve School Climate and Curb Suspensions?</i> RAND, RR-2840.</li>
+          <li>Bradshaw C.P., Mitchell M.M. & Leaf P.J. (2010). Effects of School-wide PBIS. <i>J. Positive Behavior Interventions</i> 12(3), 133–148.</li>
+          <li>Colvin G. & Scott T.M. (2014). <i>Managing the Cycle of Acting-Out Behavior in the Classroom</i> (2nd ed.). Corwin.</li>
+          <li>Cook C.R. et al. (2018). Positive Greetings at the Door. <i>J. Positive Behavior Interventions</i> 20(3), 149–159.</li>
+          <li>Durlak J.A. et al. (2011). The impact of enhancing students' social and emotional learning. <i>Child Development</i> 82(1), 405–432.</li>
+          <li>Gaffney H., Ttofi M.M. & Farrington D.P. (2019). Evaluating school-bullying prevention programs. <i>Aggression and Violent Behavior</i> 45, 111–133.</li>
+          <li>Gershoff E.T. & Grogan-Kaylor A. (2016). Spanking and child outcomes. <i>J. Family Psychology</i> 30(4), 453–469.</li>
+          <li>Greene R.W. (2014). <i>Lost at School</i> (rev. ed.). Scribner.</li>
+          <li>Kellam S.G. et al. (2008). Effects of a universal classroom behavior management program (Good Behavior Game). <i>Drug and Alcohol Dependence</i> 95S, S5–S28.</li>
+          <li>NCERT (2022). <i>Mental Health and Well-being of School Students: A Survey</i>. Manodarpan, Ministry of Education.</li>
+          <li>NCPCR (2012). <i>Guidelines for Eliminating Corporal Punishment in Schools</i>.</li>
+          <li>Siegel D.J. & Bryson T.P. (2011). <i>The Whole-Brain Child</i>. Delacorte (hand model of the brain).</li>
+          <li>RTE Act 2009, Section 17 · CBSE Circular Acad-17/2015 · NCPCR anti-bullying guidelines (2024).</li>
+        </ol>`,
+        notes: 'Reference slide for anyone who wants to read further. Not presented; skip with →. The same list is on the Calm Classroom web page.' },
       { sec: 'close', title: 'Thank you + QR', time: '1 min', html: `
         ${head('Thank you', 'Thank you, <span data-school></span>!')}
         <div class="grid" style="grid-template-columns:1fr 300px;gap:40px;align-items:center">
