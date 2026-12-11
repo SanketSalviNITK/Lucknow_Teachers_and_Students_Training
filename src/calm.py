@@ -102,7 +102,7 @@ def page():
 <style>.tbl{{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}}.tbl td,.tbl th{{border:1px solid #ead9db;padding:.55rem .7rem;text-align:left;vertical-align:top}}.tbl th{{background:#f6eeef}}.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}}</style></head>
 <body><main>
 <section class="hero"><div class="eyebrow">TEACHER TRAINING · AGGRESSION MANAGEMENT</div><h1>The calm classroom</h1>
-<p>Behaviour is communication. Connect before you correct. Everything from the session, in one place. <a href="handouts/calm-classroom-toolkit.pdf" style="color:#fff;text-decoration:underline">Download the 2-page toolkit (PDF)</a>.</p></section>
+<p>Behaviour is communication. Connect before you correct. Everything from the session, in one place. <a href="handouts/calm-session-sheet.pdf" style="color:#fff;text-decoration:underline">Download the session sheet (PDF)</a>.</p></section>
 <h2>The escalation curve: know the stage, choose the move</h2>
 <div style="overflow-x:auto"><table class="tbl"><tr><th>Stage</th><th>What you see</th><th>What you do</th><th>Avoid</th></tr>{stages}</table></div>
 <h2>Words that calm, words that inflame</h2>
@@ -165,3 +165,52 @@ def pack():
     open(P('handouts', 'calm-activity-pack.html'), 'w').write(doc)
 
 toolkit(); attendance(); page(); pack(); print('calm: toolkit, attendance, page, activity pack')
+
+def session_sheet():
+    """ONE double-sided A4 per teacher: front = today's activities, back = the toolkit to keep."""
+    L = lambda n, h=5.2: ''.join(f'<div class="line" style="height:{h}mm"></div>' for _ in range(n))
+    front = f"""<section class="page">{head("Aggression Management in School · Today's activities", "Teacher Training · St. Mary's School, Gomti Nagar · Dr. Sanket Salvi, Dr. Vishwanath Karad MIT World Peace University, Pune")}
+<div style="margin-bottom:2mm">Name: <span class="fill" style="min-width:62mm"></span> &nbsp; Level: ☐ Pre-primary ☐ Primary ☐ Middle ☐ Senior</div>
+<div class="box"><h2><span class="n">1</span>Iceberg detectives · what could be under the water?</h2>
+<div class="grid3">{''.join(f'<div><b>Reason {i}</b>{L(1)}</div>' for i in (1,2,3))}</div><div style="margin-top:1mm"><b>One thing I would do tomorrow:</b></div>{L(1)}</div>
+<div class="box"><h2><span class="n">2</span>Rule rewrite · from "No…" to "We…"</h2>
+<div><b>"No hitting!"</b> → We…</div>{L(1)}<div style="margin-top:1mm"><b>"No <span class="fill" style="min-width:30mm"></span>!"</b> → We…</div>{L(1)}</div>
+<div class="box"><h2><span class="n">3</span>Flip the phrase · make it calm</h2>
+<table>{''.join(f'<tr><td class="q" style="width:56mm">"{e(x)}"</td><td style="height:7.6mm"></td></tr>' for x in PHRASES)}</table></div>
+<div class="grid2">
+ <div class="box"><h2><span class="n">4</span>Role-play observer · did the teacher…</h2>{''.join(f'<div><span class="tick"></span>{e(o)}</div>' for o in OBS)}
+  <div style="margin-top:1.2mm"><b>Glow:</b></div>{L(1)}<div><b>Grow:</b></div>{L(1)}</div>
+ <div class="box"><h2><span class="n">5</span>Repair · the 5 questions</h2><ol style="margin:0;padding-left:5mm">{''.join(f'<li>{e(q)}</li>' for q in RQ)}</ol>
+  <div class="small" style="margin-top:1.2mm">Ask only when everyone is calm. Talk to the child who was hurt too.</div>
+  <div style="margin-top:1.5mm"><b>AI lab · best line we got:</b></div>{L(2)}</div>
+</div>
+<div class="box"><h2><span class="n">6</span>My one commitment for the next 30 days</h2>
+<div>I will: <span class="fill" style="min-width:150mm"></span></div>{L(1)}
+<div style="margin-top:1.5mm">My buddy (from another level): <span class="fill" style="min-width:55mm"></span> &nbsp; We check in on: <span class="fill" style="min-width:28mm"></span></div></div>
+<div class="foot"><span>Front: today's activities · turn over for your Calm Classroom Toolkit</span><span>No child's name on this sheet, ever</span></div></section>"""
+    stages = "".join(f"<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in STAGES)
+    back = f"""<section class="page">{head('Calm Classroom Toolkit · keep it on your desk', 'Behaviour is communication · connect before you correct · a calm adult is the most powerful tool in the room')}
+<div class="box"><h2><span class="n">A</span>The escalation curve: know the stage, choose the move</h2>
+<table style="font-size:8.7pt"><tr><th style="width:22mm">Stage</th><th>What you see</th><th>What you do</th><th>Avoid</th></tr>{stages}</table></div>
+<div class="grid2">
+ <div class="box"><h2><span class="n">B</span>Body · voice · words</h2>
+  <div><b>Body:</b> side-on, an arm's length or more, eye level, open hands.</div><div><b>Voice:</b> low, slow, few words; silence is allowed.</div>
+  <div><b>Words:</b> name the feeling; offer two choices; talk later.</div><div><b>Unsafe?</b> Move others away, get a second adult, never restrain or hit.</div></div>
+ <div class="box" style="background:#f1faf4"><h2><span class="n">C</span>Phrases that calm</h2>{''.join(f'<div class="q">“{e(x)}”</div>' for x in CALM)}<div class="small" style="margin-top:1mm">Avoid: "Calm down!" · "Why are you always like this?" · threats · an audience.</div></div>
+</div>
+<div class="grid2">
+ <div class="box"><h2><span class="n">D</span>5 daily habits that prevent aggression</h2>{''.join(f'<div><span class="tick"></span><b>{e(a)}</b></div>' for a in ['Greet every child at the door', 'Predictable routines; warn before changes', '2 × 10 with one hard-to-reach child', 'Calm corner: a choice, not a punishment', 'Teach words for feelings'])}</div>
+ <div class="box"><h2><span class="n">E</span>Refer the same day</h2>{''.join(f'<div>🚩 {e(x)}</div>' for x in ['Talk of self-harm or suicide', 'Signs of abuse (POCSO, school policy)', 'Weapons or serious injury', 'Repeated bullying', 'Sudden withdrawal or change'])}</div>
+</div>
+<div class="box"><h2><span class="n">F</span>AI as a planning partner: use a code (S14), never a name, photo or family detail</h2>
+<div><b>Try:</b> <span class="q">{e(PROMPTS[0][1])}</span></div>
+<div class="small" style="margin-top:1mm">AI drafts, you decide. AI is not a counsellor.</div></div>
+<div class="grid2" style="grid-template-columns:1fr 32mm;align-items:stretch">
+ <div class="box"><h2><span class="n">G</span>Law and help lines</h2><div><b>RTE Act, Sec. 17:</b> no physical punishment or mental harassment.</div><div><b>CBSE Acad-17/2015:</b> an Anti-Bullying Committee in every school.</div><div><b>NCPCR (2024):</b> guidelines on bullying and cyber-bullying.</div><div style="margin-top:1mm">{' · '.join(f'<b>{e(a)}</b> {e(b)}' for a, b in HELP)}</div></div>
+ <div class="box" style="text-align:center"><img src="../assets/img/qr-calm.png" alt="QR code to the Calm Classroom page" style="width:25mm"><div class="small">All of this online</div></div>
+</div>
+<div class="foot"><span>Back: your toolkit · Lucknow · December 2026</span><span>General information, not legal or medical advice: follow your school's policy.</span></div></section>"""
+    doc = f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Session sheet · Aggression Management in School</title><style>{PRINT_CSS}</style></head><body><div class='noprint'><button onclick='print()'>Print: A4, double-sided (flip on long edge)</button></div>{front}{back}</body></html>"
+    open(P('handouts', 'calm-session-sheet.html'), 'w').write(doc)
+
+session_sheet(); print('session sheet')
