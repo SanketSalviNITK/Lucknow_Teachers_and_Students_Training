@@ -119,4 +119,49 @@ def page():
 </main><script src="assets/js/data.js"></script><script src="assets/js/site.js"></script><script>LTSUI.header('calm');</script></body></html>"""
     open(P('calm.html'), 'w').write(doc)
 
-toolkit(); attendance(); page(); print('calm: toolkit, attendance, page')
+
+CASES = [("Pre-primary", "Since her baby brother was born, a 4-year-old bites and snatches toys every afternoon."),
+         ("Primary", "A Class 4 boy tears his worksheet and kicks the bench whenever reading time starts."),
+         ("Middle", "A Class 7 girl, quiet all year, suddenly starts fights in the corridor and is often on her phone."),
+         ("Senior", "A Class 11 topper shouts at classmates and slams his desk in the weeks before the exams.")]
+ROLES = [("Pre-primary", "A 4-year-old bites a friend who took her toy.", "You are 4. You wanted the red truck. You are angry and you don't have words for it.", "Keep everyone safe, comfort the hurt child, help the biter calm down and find words."),
+         ("Primary", "A Class 3 boy pushes another child in the lunch line, then cries.", "You are 8. Someone cut in front of you again. You pushed, and now you are scared you are in trouble.", "Separate gently, check the hurt child, calm the boy, plan a talk after lunch."),
+         ("Middle", "A Class 7 girl shouts back when asked to stop talking.", "You are 12. Your friends are watching. You feel picked on and embarrassed.", "Don't argue in public. Keep teaching. Plan a private, calm talk."),
+         ("Senior", "A Class 11 student slams the desk after a low test score.", "You are 16. Your parents expect 95%. You got 61%. You feel like a failure.", "Name the feeling, offer a short break, plan to review the test together.")]
+PHRASES = ["Calm down!", "Why are you always like this?", "Wait till I call your parents!", "Everyone, look at him!", "Stop crying, you're not a baby.", "Get out of my class!"]
+OBS = ["Side-on, safe distance, eye level", "Low, slow voice; few words", "Named the feeling", "Offered two acceptable choices", "No threats, sarcasm or audience", "Planned the talk for later"]
+
+def pack():
+    sub = "Aggression Management in School · Teacher Training · St. Mary's School, Gomti Nagar · Dr. Sanket Salvi, MIT-WPU"
+    lines = lambda n: ''.join('<div class="line"></div>' for _ in range(n))
+    p1 = f"""<section class="page">{head('Team worksheet', sub)}
+<div class="grid2" style="grid-template-columns:1fr 1fr;margin-bottom:2mm"><div>Team: <span class="fill" style="min-width:60mm"></span></div><div>Level: ☐ Pre-primary ☐ Primary ☐ Middle ☐ Senior</div></div>
+<div class="box"><h2><span class="n">1</span>Iceberg detectives (Activity 2 · 4 min)</h2>
+<div class="small">Read your level's case card. What could be <b>under the water</b>?</div>
+<div class="grid3" style="margin-top:2mm">{''.join(f'<div><b>Reason {i}</b>{lines(2)}</div>' for i in (1,2,3))}</div>
+<div style="margin-top:2mm"><b>One thing we would do tomorrow:</b></div>{lines(2)}</div>
+<div class="box"><h2><span class="n">2</span>Rule rewrite (Activity 5 · 3 min)</h2>
+<div class="small">Turn a "No…" rule into a "We…" rule for your age group: say what to do, and give a safe way out.</div>
+<table style="margin-top:1.5mm"><tr><th style="width:42mm">"No…" rule</th><th>Our "We…" rule</th></tr>
+<tr><td>No hitting!</td><td style="height:13mm"></td></tr><tr><td><span class="fill" style="min-width:36mm"></span></td><td style="height:13mm"></td></tr></table></div>
+<div class="box"><h2><span class="n">3</span>Flip the phrase (Activity 8 · 3 min)</h2>
+<table><tr><th style="width:58mm">Inflames</th><th>Calms: our version</th></tr>{''.join(f'<tr><td class="q">"{e(x)}"</td><td style="height:9.5mm"></td></tr>' for x in PHRASES)}</table></div>
+<div class="box"><h2><span class="n">4</span>AI lab (Activity 13 · 5 min)</h2>
+<div class="small">Best line the AI gave us, and one thing we changed (no names, ever):</div>{lines(3)}</div>
+<div class="foot"><span>Print one per team (4 copies)</span><span>Score points live: the team with the most points wins</span></div></section>"""
+    cards = ''.join(f"""<div class="box" style="height:58mm;border-style:dashed;position:relative"><div class="small">✂ Case card · Activity 2</div><h2 style="font-size:15pt">{lv}</h2><p style="font-size:12.5pt">{e(c)}</p>
+<div class="small" style="position:absolute;bottom:3mm">What could be under the water? Write 3 reasons on your worksheet.</div></div>""" for lv, c in CASES)
+    p2 = f"""<section class="page">{head('Cut-out cards: iceberg cases', sub)}<div class="grid2">{cards}</div>
+<div class="box" style="border-style:dashed"><div class="small">✂ Activity 10 · Restorative pairs</div><h2>The situation</h2><p style="font-size:12pt">Yesterday, in the lunch line, Dev pushed Ishaan, who fell and scraped his knee. Today both are calm.</p>
+<p>One plays Dev, one the teacher. Use the 5 questions: <b>What happened? · What were you thinking or feeling? · Who was affected, and how? · What do you need now? · What can we do to make it right?</b> Swap after 2 minutes: talk to Ishaan.</p></div>
+<div class="foot"><span>Print 1 copy and cut along the dashed lines; give each level team its case card</span><span>Names and cases are invented</span></div></section>"""
+    rc = ''.join(f"""<div class="box" style="border-style:dashed;height:62mm"><div class="small">✂ Role-play card · Activity 9 · {lv}</div><h2>{lv}: {e(sit)}</h2>
+<p><b>Child (read silently):</b> {e(ch)}</p><p><b>Teacher's goal:</b> {e(goal)}</p><p class="small">Observer: use the checklist. 3 minutes, then rotate roles.</p></div>""" for lv, sit, ch, goal in ROLES)
+    ob = ''.join(f"""<div class="box" style="border-style:dashed"><div class="small">✂ Observer checklist · Activity 9</div><h2>Did the teacher…</h2>{''.join(f'<div><span class="tick"></span>{e(o)}</div>' for o in OBS)}
+<div style="margin-top:1.5mm"><b>Glow</b> (one thing that worked):</div><div class="line"></div><div><b>Grow</b> (one thing to try):</div><div class="line"></div></div>""" for _ in range(2))
+    p3 = f"""<section class="page">{head('Cut-out cards: role-plays and observer checklists', sub)}<div class="grid2">{rc}</div><div class="grid2">{ob}</div>
+<div class="foot"><span>Print 1 copy per group of 3 teachers (each copy gives 4 role cards + 2 checklists)</span><span>Groups of three: child · teacher · observer, 3 rounds</span></div></section>"""
+    doc = f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Activity Pack · Aggression Management</title><style>{PRINT_CSS}</style></head><body><div class='noprint'><button onclick='print()'>Print (A4)</button></div>{p1}{p2}{p3}</body></html>"
+    open(P('handouts', 'calm-activity-pack.html'), 'w').write(doc)
+
+toolkit(); attendance(); page(); pack(); print('calm: toolkit, attendance, page, activity pack')

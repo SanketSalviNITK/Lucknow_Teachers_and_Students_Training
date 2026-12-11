@@ -3,6 +3,9 @@
   const { head, pts, cards, mcq, tf, which, timerBox, esc } = H;
   const A = window.ASSETS;
   const flip = (items, cols = 2) => `<div class="grid g${cols}">${items.map(([f, fd, bk, bd]) => `<div class="b fl"><div class="fi"><div class="fr"><b>${f}</b>${fd || ''}</div><div class="bkf"><b>${bk}</b>${bd || ''}</div></div></div>`).join('')}</div>`;
+  const act = (n, min, how) => `<div class="kick" style="color:#c8102e">🎯 Activity ${n} · ${min} · ${how}</div>`;
+  const spot = items => `<div class="grid g4" style="gap:14px">${items.map(([d, a], i) => `<div class="card spot" data-a="${a}" style="cursor:pointer;font-size:22px;min-height:150px"><b class="t" style="font-size:20px">Moment ${i + 1}</b>${d}<div class="ans" style="margin-top:8px;font-weight:800;color:#c8102e;visibility:hidden">→ ${a}</div></div>`).join('')}</div>`;
+  const spotShow = el => el.querySelectorAll('.spot').forEach(c => c.onclick = () => { const a = c.querySelector('.ans'); a.style.visibility = a.style.visibility === 'visible' ? 'hidden' : 'visible'; });
   const chk = items => items.map(t => `<div class="chk b"><span class="bx"></span><span>${t}</span></div>`).join('');
   const STORY = `MY CALM BODY · a social story (age 5–6)
 
@@ -25,13 +28,13 @@ Calm hands keep everyone safe. 🙂
   window.DECK = {
     id: 'talkC', shortLabel: 'Compact 60-min path (M)', longLabel: 'Full 90-min session (M)',
     sections: [
-      { id: 'open', name: '1 · Welcome & check-in', t90: 8, t60: 5 },
-      { id: 'why', name: '2 · Understanding aggression', t90: 15, t60: 10 },
-      { id: 'prev', name: '3 · Prevent: the calm classroom', t90: 15, t60: 10 },
-      { id: 'calm', name: '4 · De-escalate in the moment', t90: 20, t60: 14 },
-      { id: 'after', name: '5 · After the storm', t90: 10, t60: 7 },
-      { id: 'ai', name: '6 · AI as a planning partner', t90: 10, t60: 6 },
-      { id: 'close', name: '7 · Law, self-care & close', t90: 12, t60: 8 },
+      { id: 'open', name: '1 · Welcome & energiser', t90: 8, t60: 5 },
+      { id: 'why', name: '2 · Understanding aggression', t90: 14, t60: 9 },
+      { id: 'prev', name: '3 · Prevent: the calm classroom', t90: 11, t60: 6 },
+      { id: 'calm', name: '4 · De-escalate in the moment', t90: 26, t60: 18 },
+      { id: 'after', name: '5 · After the storm', t90: 11, t60: 8 },
+      { id: 'ai', name: '6 · AI lab', t90: 10, t60: 7 },
+      { id: 'close', name: '7 · Law, self-care & close', t90: 10, t60: 7 },
     ],
     slides: [
       { sec: 'open', title: 'Opening video (62 s)', nologo: true, cls: 'vid', time: '1 min', html: `
@@ -50,11 +53,11 @@ Calm hands keep everyone safe. 🙂
         ${head('Before we start', 'How today works')}
         ${cards([
           { ic: '🧸', t: '4 teams by level', d: 'Pre-primary · Primary · Middle · Senior' },
-          { ic: '🎭', t: 'Practise, not just listen', d: 'Short role-plays with real classroom situations' },
+          { ic: '🎯', t: '14 activities, team points', d: 'Short, hands-on, scored live on the board' },
           { ic: '📄', t: 'Calm Classroom Toolkit', d: 'A 2-page handout to keep on your desk' },
           { ic: '🤝', t: 'Safe space', d: 'Share situations without names of children' },
         ], 4)}
-        <p class="b" style="margin-top:26px">Think of <b>one child or one moment</b> that challenged you this term. We will come back to it.</p>`,
+        <p class="b" style="margin-top:26px">You will talk more than me today. Think of <b>one child or one moment</b> that challenged you this term. We will come back to it.</p>`,
         notes: 'Seat teachers by the level they mainly teach. Rename teams if needed (double-click in the bottom bar).\nGround rule: no child is named today. Say "a child in Class 4", never the name.' },
       { sec: 'open', title: 'Check-in poll', time: '3 min', html: `
         ${head('Check-in · hands up', 'After a tough day at school, I mostly feel…')}
@@ -70,21 +73,27 @@ Calm hands keep everyone safe. 🙂
           draw();
         },
         notes: 'Read each option; teachers raise hands; click a bar once per hand.\nAcknowledge honestly: "Exhausted and frustrated are normal. That is exactly why we start with ourselves: children borrow our calm, or our panic."' },
-      { sec: 'open', title: 'Aggression at every age', time: '2 min', html: `
-        ${head('What it looks like', 'Aggression looks different at every age')}
-        ${cards([
-          { ic: '🧸', t: 'Pre-primary', d: 'Biting, hitting, snatching, tantrums, throwing things' },
-          { ic: '🎒', t: 'Primary', d: 'Pushing, name-calling, refusing, crying-and-hitting' },
-          { ic: '📱', t: 'Middle', d: 'Group exclusion, teasing, fights, cyber-bullying begins' },
-          { ic: '🎧', t: 'Senior', d: 'Verbal defiance, threats, fights, online harassment, withdrawal' },
-        ], 4)}`,
-        notes: 'Ask each team: "Which one do you see most often?" One example per team, without names.' },
+      { sec: 'open', title: 'Stand up if…', time: '3 min', html: `
+        ${act(1, '3 min', 'whole room')}<h2>Stand up if…</h2>
+        ${pts(['🧍 …a child has hit, bitten or pushed someone in your class this term', '🧍 …a student has shouted back at you or refused to work', '🧍 …you have seen teasing or bullying, in class or online', '🧍 …you have raised your voice and regretted it later', '🧍 …you have felt you had <b>no idea</b> what to do in the moment', '🪑 Sit down if you went home and thought about that child'])}
+        <p class="b small muted">Look around: <b>you are not alone.</b> Every level, every teacher.</p>`,
+        notes: 'Energiser. Read each line (→); teachers stand, look around, sit. Keep it light and fast.\nAfter the last line: "Every hand in this room has been there. Today is about what to do next time." Ask one teacher per level team for a one-line example, without names.' },
 
       // ---------- 2. UNDERSTANDING ----------
       { sec: 'why', title: 'Section: Understanding', cls: 'dark', time: '0.5 min', html: `
         <div class="kick" style="margin-top:150px">Part 2</div><h1 style="font-size:80px">Behaviour is communication</h1><p class="muted">What is the child trying to tell us?</p>`,
         notes: 'Key reframe of the session: "Not: what is wrong with this child? But: what is happening for this child?"' },
-      { sec: 'why', title: 'The anger iceberg', time: '4 min', html: `
+      { sec: 'why', title: 'Iceberg detectives', time: '6 min', timer: 4, html: `
+        ${act(2, '6 min', 'level teams')}<h2>Iceberg detectives: what is under the water?</h2>
+        ${cards([
+          { ic: '🧸', t: 'Pre-primary', d: '<span class="small">Since her baby brother was born, a 4-year-old bites and snatches toys every afternoon.</span>' },
+          { ic: '🎒', t: 'Primary', d: '<span class="small">A Class 4 boy tears his worksheet and kicks the bench whenever reading time starts.</span>' },
+          { ic: '📱', t: 'Middle', d: '<span class="small">A Class 7 girl, quiet all year, suddenly starts fights in the corridor and is often on her phone.</span>' },
+          { ic: '🎧', t: 'Senior', d: '<span class="small">A Class 11 topper shouts at classmates and slams his desk in the weeks before the exams.</span>' },
+        ], 4)}
+        ${timerBox(4, 'Take your level\'s case card. Write <b>3 possible reasons under the water</b> on your worksheet, then <b>one thing you would do tomorrow</b>.')}`,
+        notes: 'Press T (4 minutes). Teams use worksheet box 1 in the Activity Pack.\nThen one reporter per team, 30 seconds each. Point (1–4) for a reason that goes beyond "bad behaviour" and for a practical step.\nPossible reasons: jealousy, loss of attention (pre-primary); reading difficulty, shame (primary); bullying or online harassment, home change (middle); exam fear, family pressure, no sleep (senior).\nNext slide: the iceberg as the debrief.' },
+      { sec: 'why', title: 'The anger iceberg', time: '2 min', html: `
         ${head('The anger iceberg', 'What we see is only the tip')}
         <div class="ice"><div class="sky"></div>
           <div class="tip"><b>What we see</b>Hitting · shouting · biting · threats · throwing · defiance</div>
@@ -93,18 +102,18 @@ Calm hands keep everyone safe. 🙂
             ${[['Fear', 'of failing, of being hurt'], ['Shame', 'embarrassed in front of peers'], ['Body needs', 'hunger, poor sleep, illness'], ['Home stress', 'conflict, loss, new sibling'], ['Learning difficulty', 'cannot read the task'], ['Being bullied', 'hurt kids hurt others'], ['Sensory overload', 'noise, crowding, heat'], ['Need for control', 'or for attention and belonging']].map(([t, d]) => `<div class="b"><b>${t}</b>${d}</div>`).join('')}
           </div>
         </div>`,
-        notes: 'Reveal the layers under the water one by one (→). After 3–4, ask the room: "What else sits under the water for the children you teach?"\nKey line: "We cannot fix the tip without looking under the water."' },
-      { sec: 'why', title: 'Flipped lid: the brain under stress', time: '4 min', html: `
-        ${head('Why logic fails in the moment', '"Flipped lid": the brain under stress')}
+        notes: 'Debrief of Activity 2: reveal the layers (→) and tick the ones the teams already found.\nKey line: "We cannot fix the tip without looking under the water."' },
+      { sec: 'why', title: 'Flipped lid: the brain under stress', time: '3 min', html: `
+        ${act(3, '3 min', 'everyone, with one hand')}<h2>"Flipped lid": make the hand model</h2>
         ${cards([
           { ic: '🧠', t: 'Thinking brain', d: 'Reasoning, rules, consequences. <b>Goes offline</b> when a child is flooded.' },
           { ic: '❤️', t: 'Emotional brain', d: 'Alarm system. Reads <b>your tone and face</b> before your words.' },
           { ic: '🦎', t: 'Survival brain', d: 'Fight, flight or freeze. Hitting and running are survival moves.' },
         ], 3)}
         <p class="b" style="margin-top:24px;font-size:36px">So: <b>connect before you correct.</b> Calm first, lesson later.</p>`,
-        notes: 'Show Dr. Dan Siegel\'s hand model with your own hand: thumb folded in (emotional brain), fingers over it (thinking brain). When the fingers lift up, the "lid flips": the child cannot think, so lectures do not work. Your calm voice helps them bring the lid back down.\nFor seniors: the same is true for adults, including us when we shout.' },
-      { sec: 'why', title: 'Myth or fact', time: '4 min', html: `
-        ${head('Myth buster · team points', 'Myth or fact?')}
+        notes: 'EVERYONE does this with you. Dr. Dan Siegel\'s hand model: thumb folded in (emotional brain), fingers over it (thinking brain). When the fingers lift up, the "lid flips": the child cannot think, so lectures do not work. Your calm voice helps them bring the lid back down.\nFor seniors: the same is true for adults, including us when we shout.' },
+      { sec: 'why', title: 'Myth or fact', time: '3 min', html: `
+        ${act(4, '3 min', 'thumbs up = fact, thumbs down = myth')}<h2>Myth or fact?</h2>
         ${tf([
           { s: 'An aggressive child is simply a badly behaved child.', fact: false, why: 'Aggression is usually a sign of an unmet need or a skill not yet learnt.' },
           { s: 'A calm, low adult voice helps a child calm down.', fact: true, why: 'Children "borrow" an adult\'s calm: this is co-regulation.' },
@@ -121,19 +130,11 @@ Calm hands keep everyone safe. 🙂
         </div>
         <p class="b" style="margin-top:22px">Anxiety often comes out as <b>anger</b>, especially in older students.</p>`,
         notes: 'NCERT\'s 2022 survey (3.79 lakh students, 36 states/UTs): satisfaction with school life falls from middle to secondary classes; exam anxiety is the top stressor.\nLink: an irritable Class 10 student before boards may be anxious, not rude.' },
-      { sec: 'why', opt: true, title: 'Two kinds of aggression', time: '2 min', html: `
-        ${head('90-min only', 'Hot vs cold aggression')}
-        <div class="grid g2">
-          <div class="card b"><b class="t">🔥 Reactive ("hot")</b>Sudden, emotional, in response to a trigger.<br><span class="small"><b>Needs:</b> calming, triggers reduced, coping skills taught.</span></div>
-          <div class="card b"><b class="t">🧊 Proactive ("cold")</b>Planned, to get something or to dominate (often bullying).<br><span class="small"><b>Needs:</b> clear limits, supervision, consequences, victim protection.</span></div>
-        </div>`,
-        notes: 'Most classroom aggression is reactive. Bullying is usually proactive and needs the school\'s anti-bullying process, not just calming.' },
-
       // ---------- 3. PREVENT ----------
       { sec: 'prev', title: 'Section: Prevent', cls: 'dark', time: '0.5 min', html: `
         <div class="kick" style="margin-top:150px">Part 3</div><h1 style="font-size:80px">The calm classroom</h1><p class="muted">Most aggression is prevented long before it starts</p>`,
         notes: '"80% of this work happens when nothing is going wrong."' },
-      { sec: 'prev', title: 'Three tiers of support', time: '3 min', html: `
+      { sec: 'prev', title: 'Three tiers of support', time: '1.5 min', html: `
         ${head('Support at three levels', 'Every child, some children, a few children')}
         <div class="tiers">
           <div class="b" style="background:#c8102e;width:420px"><b>A few</b>Individual plan with counsellor and parents</div>
@@ -141,7 +142,7 @@ Calm hands keep everyone safe. 🙂
           <div class="b" style="background:#7a1f2b;width:1000px"><b>Every child</b>Routines, relationships, clear expectations, emotion words</div>
         </div>`,
         notes: 'Build from the top (→ three times). Point to the base: "If the base is strong, the top stays small."' },
-      { sec: 'prev', title: '5 daily habits', time: '5 min', html: `
+      { sec: 'prev', title: '5 daily habits', time: '3 min', html: `
         ${head('Prevention you can start tomorrow', '5 habits of a calm classroom')}
         ${cards([
           { ic: '🚪', t: 'Greet at the door', d: 'Name, smile, a quick check of mood' },
@@ -160,58 +161,80 @@ Calm hands keep everyone safe. 🙂
           { t: '🎧 Senior', d: 'pressured · disrespected · hopeless · resentful' },
         ], 4)}`,
         notes: 'A child who can say "I am frustrated" needs to hit less. Ask: "Which word would help a child in your class most?"' },
-      { sec: 'prev', title: 'Which rule is better?', time: '3 min', html: `
+      { sec: 'prev', opt: true, title: 'Which rule is better?', time: '1.5 min', html: `
         ${head('Quiz · team points', 'Which class rule works better?')}
-        ${which('No fighting! No shouting! No bad words!', 'In our class we keep hands and words safe. When we feel upset, we can use the calm corner or ask for a break.', 'B', 'B tells children <b>what to do</b>, not only what not to do, and gives a <b>safe way out</b> when feelings are big.')}`,
-        notes: 'Teams vote; reveal. Ask the pre-primary team to turn B into a picture rule (hands in lap, quiet voice, calm corner).' },
+        ${which('No fighting! No shouting! No bad words!', 'In our class we keep hands and words safe. When we feel upset, we can use the calm corner or ask for a break.', 'B', 'B tells children <b>what to do</b>, not only what not to do, and gives a <b>safe way out</b> when feelings are big.', 'Rule')}`,
+        notes: 'Teams vote; reveal.' },
+      { sec: 'prev', title: 'Rule rewrite', time: '5 min', timer: 3, html: `
+        ${act(5, '5 min', 'level teams')}<h2>Rule rewrite: from "No…" to "We…"</h2>
+        <div class="grid g2">
+          <div class="card b" style="background:#fbe5e5"><b class="t" style="color:#b3261e">Rewrite these</b>"No hitting!"<br>"No shouting in class!"<br>"Don't touch other people's things!"<br>"No phones!" <span class="small muted">(seniors)</span></div>
+          <div class="card b" style="background:#e3f3ea"><b class="t" style="color:#1f7a4a">Example</b>"No hitting!" →<br><b>"We keep our hands safe. When we are angry, we can squeeze the cushion or ask for help."</b></div>
+        </div>
+        ${timerBox(3, 'Rewrite <b>two</b> rules for <b>your</b> age group: say what to do, and give a safe way out. Pre-primary: add a picture idea.')}`,
+        notes: 'Press T (3 minutes). Worksheet box 2.\nEach team reads its best rule aloud; the room claps for the one they would put on their wall tomorrow. Point to the winner.' },
 
       // ---------- 4. DE-ESCALATE ----------
       { sec: 'calm', title: 'Section: De-escalate', cls: 'dark', time: '0.5 min', html: `
         <div class="kick" style="margin-top:150px">Part 4</div><h1 style="font-size:80px">In the moment</h1><p class="muted">Your calm is contagious. So is your panic.</p>`,
         notes: '"Now the hard part: the moment it happens."' },
-      { sec: 'calm', title: 'The escalation curve', time: '5 min', html: `
+      { sec: 'calm', title: 'The escalation curve', time: '3 min', html: `
         ${head('Know the stage, choose the move', 'The escalation curve')}
         <div class="curve b" data-onin="draw" style="height:190px"><svg width="1140" height="190" viewBox="0 0 1140 190"><path class="c" d="M 20 170 C 150 170, 220 160, 300 130 S 450 40, 560 18 S 700 60, 780 120 S 980 172, 1120 170"/></svg></div>
         <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:10px;margin-top:4px">
           ${[['Calm', 'Notice and praise'], ['Trigger', 'Remove or reduce it'], ['Agitation', 'Name the feeling, offer a break'], ['Acceleration', 'Few words, two choices, space'], ['Peak', 'Safety first: clear others, get help'], ['De-escalation', 'Stay quiet, low voice, no lecture'], ['Recovery', 'Reconnect, then repair']].map(([t, d]) => `<div class="card b" style="font-size:19px;padding:12px 10px;text-align:center"><b class="t" style="font-size:22px">${t}</b>${d}</div>`).join('')}
         </div>`,
         notes: 'First → draws the curve; then each stage card appears.\nKey teaching: the earlier you act, the easier it is. At the peak, the only goal is safety; teaching happens at recovery.\nAsk: "At which stage do we usually step in? Usually at the peak, when it is hardest."' },
-      { sec: 'calm', title: 'The CALM toolkit', time: '4 min', html: `
-        ${head('What to do with your body, voice and words', 'Your de-escalation toolkit')}
+      { sec: 'calm', title: 'Stage spotting', time: '5 min', html: `
+        ${act(6, '5 min', 'teams show 1–7 fingers')}<h2>Stage spotting: which stage is this?</h2>
+        ${spot([['Arjun drums his pen, sighs loudly and mutters "this is stupid".', '3 · Agitation'], ['The bell rings early and the PT period is cancelled.', '2 · Trigger'], ['Meera is crying quietly in the corner after the fight, exhausted.', '6 · De-escalation'], ['Kabir shoves a chair and shouts "Try and make me!"', '4 · Acceleration'], ['A punch is thrown; a child is on the floor.', '5 · Peak: safety first'], ['Next morning, Sana is calm and helps you hand out books.', '7 · Recovery: now repair'], ['The class is settled and working on the activity.', '1 · Calm: notice and praise'], ['Riya grips the desk; her face is red; she will not answer.', '3–4 · Agitation → acceleration']])}
+        <p class="small muted" style="margin-top:10px">1 Calm · 2 Trigger · 3 Agitation · 4 Acceleration · 5 Peak · 6 De-escalation · 7 Recovery · click a card to reveal</p>`,
+        onShow: spotShow,
+        notes: 'Read a moment aloud. On "3-2-1", every team holds up fingers for the stage. Click the card to reveal. Point to each team that is right.\nAfter each reveal, ask: "So what is your move at this stage?" (see the curve). The names are invented.' },
+      { sec: 'calm', title: 'The CALM toolkit', time: '3 min', html: `
+        ${act(7, '3 min', 'everyone stands')}<h2>Try it now: body, voice, words</h2>
         ${cards([
           { ic: '🧍', t: 'Body', d: 'Stand side-on, at an arm\'s length or more, at eye level; open hands' },
           { ic: '🔉', t: 'Voice', d: 'Low, slow, few words. Pause. Silence is allowed.' },
           { ic: '💬', t: 'Words', d: '"I can see you\'re angry." "You can sit here or by the window."' },
           { ic: '🚫', t: 'Avoid', d: 'Shouting, threats, sarcasm, touching, public shaming, arguing back' },
         ], 4)}`,
-        notes: 'Demonstrate: stand side-on, lower your voice, slow down. Ask the room to compare it with standing face-to-face and pointing.\nTwo choices, both acceptable to you, give the child a feeling of control without a power struggle.' },
-      { sec: 'calm', title: 'Which response is better?', time: '3 min', html: `
+        notes: 'Everyone stands and faces a partner. Call out: "Face-to-face, point, and say loudly: Sit down NOW!" Then: "Side-on, an arm\'s length away, palms open, low and slow: You can sit here or by the window." Ask: "Which one did your body prefer?"\nTwo choices, both acceptable to you, give the child a feeling of control without a power struggle.' },
+      { sec: 'calm', opt: true, title: 'Which response is better?', time: '2 min', html: `
         ${head('Quiz · team points', 'A Class 7 student throws his notebook: "I hate this class!"')}
-        ${which('"How dare you! Pick that up right now and get out of my class!"', '(quietly, side-on) "I can see you\'re really frustrated. Take a minute. You can sit here or by the window, your choice. We\'ll talk when you\'re ready."', 'B', 'B names the feeling, lowers the heat, offers <b>two choices</b> and delays the talk until the <b>thinking brain</b> is back.')}`,
+        ${which('"How dare you! Pick that up right now and get out of my class!"', '(quietly, side-on) "I can see you\'re really frustrated. Take a minute. You can sit here or by the window, your choice. We\'ll talk when you\'re ready."', 'B', 'B names the feeling, lowers the heat, offers <b>two choices</b> and delays the talk until the <b>thinking brain</b> is back.', 'Response')}`,
         notes: 'Teams vote. Then ask: "What about the notebook and the rest of the class?" Answer: keep teaching the others; the notebook and the talk come later, privately.' },
-      { sec: 'calm', title: 'Role-play cards', time: '8 min', timer: 6, html: `
-        ${head('Practice · 6 minutes · in pairs', 'Role-play: one plays the child, one the teacher')}
+      { sec: 'calm', title: 'Flip the phrase', time: '5 min', timer: 3, html: `
+        ${act(8, '5 min', 'level teams race')}<h2>Flip the phrase: make it calm</h2>
+        ${flip([
+          ['"Calm down!"', '', 'Try', '"I can see you\'re upset. I\'m here."'],
+          ['"Why are you always like this?"', '', 'Try', '"Something\'s hard today. Want to tell me?"'],
+          ['"Wait till I call your parents!"', '', 'Try', '"Let\'s sort this out together first."'],
+          ['"Everyone, look at him!"', '', 'Try', '(privately) "Come and stand with me for a minute."'],
+          ['"Stop crying, you\'re not a baby."', '', 'Try', '"It\'s okay to feel sad. Take a breath with me."'],
+          ['"Get out of my class!"', '', 'Try', '"Take 2 minutes by the door, then come back."'],
+        ], 3)}`,
+        notes: 'Press T (3 minutes). Teams write a calm version of all six on worksheet box 3. Then read them out phrase by phrase, and press → to flip the card to a model answer. A point to the calmest, most natural version each round (not the longest!).' },
+      { sec: 'calm', title: 'Role-play cards', time: '9 min', timer: 3, html: `
+        ${act(9, '9 min', 'groups of three, 3 rounds')}<h2>Role-play: child · teacher · observer</h2>
         ${flip([
           ['🧸 Pre-primary', '<span class="small">A 4-year-old bites a friend who took her toy.</span>', 'Pre-primary · try this', '<span>Calm voice, kneel, "Biting hurts. You wanted the toy." Comfort the friend first. Offer a calm-down cushion.</span>'],
           ['🎒 Primary', '<span class="small">A Class 3 boy pushes another in the lunch line and cries.</span>', 'Primary · try this', '<span>Separate gently, "You look upset. Come stand with me." Check the hurt child. Talk after lunch.</span>'],
           ['📱 Middle', '<span class="small">A Class 7 girl shouts back when asked to stop talking.</span>', 'Middle · try this', '<span>Don\'t argue publicly. "Let\'s talk after class." Continue teaching. Private, calm conversation later.</span>'],
           ['🎧 Senior', '<span class="small">A Class 11 student slams the desk after a low test score.</span>', 'Senior · try this', '<span>"That score really hurts, I get it. Step out for 2 minutes and come back." Review the test together later.</span>'],
         ], 2)}`,
-        notes: 'Press T for a 6-minute timer. Each pair takes the card for their level; switch roles at 3 minutes.\nThen press → to flip each card and compare their response with the suggestion. Spin the wheel (W) for 1–2 pairs to show their role-play. Points for calm voice, few words and choices.' },
-      { sec: 'calm', opt: true, title: 'Phrases that calm vs inflame', time: '3 min', html: `
-        ${head('90-min only', 'Words that calm vs words that inflame')}
-        <div class="grid g2">
-          <div class="card b" style="background:#e3f3ea"><b class="t" style="color:#1f7a4a">Calm</b>"I'm here to help."<br>"You can take a break."<br>"Let's figure this out together."<br>"Which would help: water or a walk?"</div>
-          <div class="card b" style="background:#fbe5e5"><b class="t" style="color:#b3261e">Inflame</b>"Calm down!"<br>"Why are you always like this?"<br>"Wait till I call your parents."<br>"Everyone, look at him."</div>
-        </div>`,
-        notes: '"Calm down!" almost never calms anyone down. Ask the room for one more phrase for each column.' },
-      { sec: 'calm', title: 'Safety first', time: '2 min', html: `
+        notes: 'Groups of three: child, teacher, observer (with the checklist from the Activity Pack). Press T: 3 minutes per round, then rotate roles, 3 rounds. The observer gives one "glow" and one "grow" after each round.\nThen press → to flip each card and compare their response with the suggestion. Spin the wheel (W) for 1–2 pairs to show their role-play. Points for calm voice, few words and choices.' },
+      { sec: 'calm', title: 'Observer checklist', time: '0.5 min', html: `
+        ${head('For the observer', 'Did the teacher…')}
+        ${chk(['Stand side-on, at a safe distance, at eye level?', 'Use a low, slow voice and few words?', 'Name the feeling? ("You look really frustrated.")', 'Offer two acceptable choices?', 'Avoid threats, sarcasm and an audience?', 'Plan the talk for later, when the child is calm?'])}`,
+        notes: 'Show this during the role-play rounds. The same checklist is printed in the Activity Pack.' },
+      { sec: 'calm', title: 'Safety first', time: '1.5 min', html: `
         ${head('When it becomes unsafe', 'Safety first: you are not alone')}
         ${pts(['Move other children away: "Everyone, line up by the door with me."', 'Send a reliable student or use the intercom: get a second adult', 'Remove dangerous objects only if it is safe to do so', 'Never restrain or hit a child: use space and time', 'Afterwards: inform the Principal and counsellor, record what happened'])}`,
         notes: 'Agree a school-wide signal (a code word or card) to call for help. Ask the Principal whether one exists; if not, suggest it.' },
 
       // ---------- 5. AFTER ----------
-      { sec: 'after', title: 'Restorative questions', time: '5 min', html: `
+      { sec: 'after', title: 'Restorative questions', time: '2 min', html: `
         ${head('After the storm, when everyone is calm', '5 restorative questions')}
         ${cards([
           { ic: '1', t: 'What happened?', d: 'Listen first' },
@@ -221,7 +244,16 @@ Calm hands keep everyone safe. 🙂
           { ic: '5', t: 'What can we do to make it right?', d: 'Repair and a plan for next time' },
         ], 5)}`,
         notes: 'These questions replace "Why did you do that?" (which children cannot answer when ashamed). For pre-primary: use pictures and two choices ("Can we give her the toy back or draw her a sorry card?").' },
-      { sec: 'after', title: 'Record, inform, refer', time: '4 min', html: `
+      { sec: 'after', title: 'Restorative pairs', time: '5 min', timer: 4, html: `
+        ${act(10, '5 min', 'pairs')}<h2>Practise the repair conversation</h2>
+        <div class="card b" style="font-size:28px"><b class="t">The situation</b>Yesterday, in the lunch line, Dev pushed Ishaan, who fell and scraped his knee. Today both are calm.</div>
+        ${timerBox(4, 'One plays Dev, one the teacher. Use the <b>5 questions</b> in order. Swap after 2 minutes: the second teacher talks to Ishaan, the child who was hurt.')}`,
+        notes: 'Press T (4 minutes). The questions are on the previous slide and in the toolkit. Then ask 2 pairs: "What did the child need?" The names are invented.' },
+      { sec: 'after', opt: true, title: 'Record it right', time: '2 min', html: `
+        ${act(11, '2 min', 'team vote')}<h2>Which incident note would help most?</h2>
+        ${which('Rohan is very aggressive and rude as always. He hit Aman again today. He never listens.', '11:40, maths. When asked to start the worksheet, Rohan said "I can\'t do this", tore the sheet and pushed Aman\'s desk. I moved Aman, gave Rohan two choices; he sat by the window and calmed in 5 minutes. Spoke to him at lunch. Parents informed.', 'B', 'B records <b>facts</b>: time, trigger, behaviour, what you did and what worked. A records <b>labels</b> that follow a child for years.', 'Note')}`,
+        notes: 'Teams vote. Ask: "What is the likely trigger in note B?" (a task he finds too hard). The names are invented.' },
+      { sec: 'after', title: 'Record, inform, refer', time: '2 min', html: `
         ${head('Follow-up', 'Record · inform · refer')}
         <div class="grid g3">
           <div class="card b"><b class="t">📝 Record</b>What happened, before and after, what you did. Facts, not labels.</div>
@@ -231,7 +263,7 @@ Calm hands keep everyone safe. 🙂
         notes: 'If a child discloses abuse, listen, do not investigate, and report as per school policy and the law (POCSO requires reporting suspected sexual abuse).\nBullying goes to the school\'s Anti-Bullying Committee (CBSE Circular Acad-17/2015).' },
 
       // ---------- 6. AI ----------
-      { sec: 'ai', title: 'AI as a planning partner', time: '4 min', html: `
+      { sec: 'ai', title: 'AI as a planning partner', time: '2 min', html: `
         ${head('AI as a planning partner, never with names', 'One prompt, ready to use')}
         <div class="pm">Act as an experienced early-years counsellor.
 <span class="b"><span class="tag" style="background:#c8102e">T</span>Write a short social story for a 5-year-old who bites when angry.</span>
@@ -243,13 +275,27 @@ Calm hands keep everyone safe. 🙂
         ${head('Sample output (90-min only)', 'The result in seconds, checked by you')}
         <div class="b tw" data-onin="type" data-speed="8" data-text="${esc(STORY).replace(/"/g, '&quot;')}"></div>`,
         notes: 'The social story types itself out (pre-written sample, offline). Ask the pre-primary team: what would you change for your children?' },
-      { sec: 'ai', title: 'AI safety rules', time: '2 min', html: `
+      { sec: 'ai', opt: true, title: 'Safe or not?', time: '1.5 min', html: `
+        ${act(12, '1.5 min', 'team vote')}<h2>Which prompt is safe to type?</h2>
+        ${which('Write a behaviour plan for Aarav Mehta of 5B, whose parents are divorcing; he has ADHD and hits classmates.', 'Write a behaviour plan for student S14 (Class 5) who hits classmates when frustrated during group work. Include triggers, prevention and calm-down steps.', 'B', 'A shares a <b>name, class, family situation and a diagnosis</b>. B uses a <b>code</b> and only what the plan needs. Never put a child\'s personal details into an AI tool.')}`,
+        notes: 'Teams vote. Ask: "Which details in A were not needed at all?" All of them. The name is invented.' },
+      { sec: 'ai', title: 'AI lab', time: '6 min', timer: 5, html: `
+        ${act(13, '6 min', 'one phone per team')}<h2>AI lab: try it for your level</h2>
+        ${cards([
+          { ic: '🧸', t: 'Pre-primary', d: '<span class="small">Write a 6-line rhyme in simple English and Hindi that teaches 4-year-olds to use "gentle hands" when angry.</span>' },
+          { ic: '🎒', t: 'Primary', d: '<span class="small">Give me 5 two-minute calm-down activities for Class 3 that need no materials.</span>' },
+          { ic: '📱', t: 'Middle', d: '<span class="small">Write a 1-minute role-play for Class 7 about responding to a mean message in a group chat.</span>' },
+          { ic: '🎧', t: 'Senior', d: '<span class="small">Write 5 reflection questions for a Class 11 student after an angry outburst before exams. Supportive tone.</span>' },
+        ], 4)}
+        ${timerBox(5, 'Run your prompt in ChatGPT, Gemini or Copilot. <b>Check it</b>: true? right for our children? what would you change?')}`,
+        notes: 'Press T (5 minutes). One teacher per team with a phone and data. If there is no internet, use the sample output slide instead.\nPoint for the team that spots and fixes a weakness in the AI output.' },
+      { sec: 'ai', title: 'AI safety rules', time: '1 min', html: `
         ${head('Use AI safely with behaviour data', 'Three rules')}
         ${chk(['No names, photos or family details: use a code (S14)', 'AI drafts, <b>you decide</b>: check tone and facts, especially for parents', 'AI is not a counsellor: serious concerns go to people, the same day'])}`,
         notes: 'Under India\'s data protection law, children\'s data needs special care. Keep it simple: if you would not put it on a notice board, do not paste it into AI.' },
 
       // ---------- 7. CLOSE ----------
-      { sec: 'close', title: 'What the law and CBSE say', time: '3 min', src: 'Sources: RTE Act 2009, Sec. 17; MoE (MHRD) Advisory on Eliminating Corporal Punishment (2014); CBSE Circular Acad-17/2015; NCPCR Preventing Bullying and Cyberbullying Guidelines (2024); Tele-MANAS (MoHFW).', html: `
+      { sec: 'close', title: 'What the law and CBSE say', time: '2 min', src: 'Sources: RTE Act 2009, Sec. 17; MoE (MHRD) Advisory on Eliminating Corporal Punishment (2014); CBSE Circular Acad-17/2015; NCPCR Preventing Bullying and Cyberbullying Guidelines (2024); Tele-MANAS (MoHFW).', html: `
         ${head('The framework', 'What the law and CBSE say')}
         ${cards([
           { ic: '⚖️', t: 'RTE Act, Section 17', d: 'No physical punishment or mental harassment; it is a punishable offence' },
@@ -272,11 +318,12 @@ Calm hands keep everyone safe. 🙂
           <div class="st b"><b>WEEK 3</b><i>Calm</i>Set up a calm corner or break plan</div>
           <div class="st b"><b>WEEK 4</b><i>Repair</i>Use the 5 restorative questions</div>
         </div>
-        <p class="b" style="margin-top:26px">Write your one commitment in the box on page 2 of your toolkit.</p>`,
-        notes: 'Give 1 minute to write. Ask 2–3 teachers to share. Then collect the attendance sheet.' },
+        <p class="b" style="margin-top:26px">Write it on page 2 of your toolkit, then <b>tell a buddy</b> from another level. Your buddy checks on you in 2 weeks.</p>`,
+        notes: 'Activity 14: 1 minute to write, 1 minute to tell a buddy from a different level team. Ask 2–3 teachers to share. Then announce the winning team on the scoreboard and collect the attendance sheet.' },
       { sec: 'close', title: 'Questions', cls: 'dark', time: '3 min', html: `
         <div class="kick" style="margin-top:120px">Your turn</div><h1 style="font-size:84px">Questions?</h1>
-        <p class="muted" style="font-size:34px">Situations, children, parents… or yourself.</p>`,
+        <p class="muted" style="font-size:34px">Situations, children, parents… or yourself.</p>
+        <p style="font-size:30px;margin-top:30px">Then a <b>one-word check-out</b>: how do you feel now?</p>`,
         notes: 'Common questions: "What if parents encourage hitting back?" → explain the school rule and offer the calm alternatives; involve the counsellor. "What if the same child does it every day?" → tier 3: individual plan with counsellor and parents. "What about my own anger?" → box breathing, step away, ask a colleague to take over for 2 minutes.' },
       { sec: 'close', title: 'Thank you + QR', time: '1 min', html: `
         ${head('Thank you', 'Thank you, <span data-school></span>!')}
