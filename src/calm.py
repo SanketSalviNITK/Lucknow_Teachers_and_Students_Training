@@ -164,8 +164,7 @@ def pack():
     doc = f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Activity Pack · Aggression Management</title><style>{PRINT_CSS}</style></head><body><div class='noprint'><button onclick='print()'>Print (A4)</button></div>{p1}{p2}{p3}</body></html>"
     open(P('handouts', 'calm-activity-pack.html'), 'w').write(doc)
 
-toolkit(); attendance(); pack();  # calm.html is now hand-built (rich interactive page)
- print('calm: toolkit, attendance, page, activity pack')
+toolkit(); attendance(); pack(); print('calm: toolkit, attendance, activity pack')  # calm.html is hand-built
 
 def session_sheet():
     """ONE double-sided A4 per teacher: front = today's activities, back = the toolkit to keep."""
